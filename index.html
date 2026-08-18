@@ -4,9 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#00a859">
+
 <title>Pix Pay</title>
 
 <style>
+
 :root{
  --accent:#00a859;
  --accent2:#20d487;
@@ -17,11 +19,14 @@
  --muted:#748079;
  --line:#dfe8e3;
  --danger:#c62828;
- --warning:#b77900;
+ --warning:#a86600;
+ --warningbg:#fff6df;
  --radius:26px;
 }
 
-*{box-sizing:border-box}
+*{
+ box-sizing:border-box;
+}
 
 html,body{
  margin:0;
@@ -67,9 +72,7 @@ button:active{
  width:min(100%,520px);
 }
 
-/* =========================
-   TOPO
-========================= */
+/* TOPO */
 
 .topbar{
  display:flex;
@@ -90,8 +93,7 @@ button:active{
  border-radius:15px;
  display:grid;
  place-items:center;
- background:
- linear-gradient(
+ background:linear-gradient(
  135deg,
  var(--accent),
  var(--accent2)
@@ -99,8 +101,7 @@ button:active{
  color:white;
  font-size:22px;
  font-weight:900;
- box-shadow:
- 0 9px 24px rgba(0,168,89,.22);
+ box-shadow:0 9px 24px rgba(0,168,89,.22);
 }
 
 .brand-title{
@@ -127,21 +128,59 @@ button:active{
  border:1px solid var(--line);
  font-size:12px;
  font-weight:900;
- box-shadow:
- 0 5px 18px rgba(0,0,0,.04);
+ box-shadow:0 5px 18px rgba(0,0,0,.04);
 }
 
-/* =========================
-   CARD
-========================= */
+/* AVISO */
+
+.pix-warning{
+ display:flex;
+ align-items:flex-start;
+ gap:11px;
+ padding:13px 14px;
+ margin-bottom:14px;
+ border-radius:17px;
+ background:var(--warningbg);
+ border:1px solid #f0d58c;
+ color:var(--warning);
+ box-shadow:0 5px 18px rgba(0,0,0,.04);
+}
+
+.pix-warning.hidden{
+ display:none;
+}
+
+.warning-icon{
+ width:32px;
+ height:32px;
+ flex:none;
+ border-radius:11px;
+ display:grid;
+ place-items:center;
+ background:#ffe4a4;
+ font-size:17px;
+}
+
+.pix-warning b{
+ display:block;
+ font-size:13px;
+ margin-bottom:3px;
+}
+
+.pix-warning span{
+ display:block;
+ font-size:11px;
+ line-height:1.4;
+}
+
+/* CARD */
 
 .card{
  background:var(--card);
  border:1px solid rgba(0,0,0,.025);
  border-radius:var(--radius);
  padding:23px;
- box-shadow:
- 0 18px 55px rgba(19,40,29,.10);
+ box-shadow:0 18px 55px rgba(19,40,29,.10);
 }
 
 .hero h1{
@@ -152,177 +191,70 @@ button:active{
 }
 
 .hero p{
- margin:9px 0 20px;
+ margin:9px 0 25px;
  color:var(--muted);
  font-size:15px;
  line-height:1.5;
 }
 
-/* =========================
-   AVISO PIX
-========================= */
+/* RECEBEDOR */
 
-.pix-warning{
- display:none;
- align-items:center;
- gap:10px;
- margin-bottom:16px;
- padding:12px;
- border-radius:16px;
- background:#fff4d6;
- border:1px solid #f0d27a;
- color:#674d00;
- box-shadow:
- 0 5px 18px rgba(120,90,0,.08);
-}
-
-.pix-warning.show{
- display:flex;
-}
-
-.warning-icon{
- width:38px;
- height:38px;
- flex:none;
- display:grid;
- place-items:center;
- border-radius:12px;
- background:#ffd45c;
- font-size:18px;
-}
-
-.warning-content{
- flex:1;
- min-width:0;
-}
-
-.warning-content b{
- display:block;
- font-size:12px;
- font-weight:950;
-}
-
-.warning-content span{
- display:block;
- margin-top:3px;
- font-size:10px;
- line-height:1.35;
-}
-
-.warning-button{
- padding:8px 10px;
- border-radius:10px;
- background:#674d00;
- color:white;
- font-size:10px;
- font-weight:950;
- white-space:nowrap;
-}
-
-/* =========================
-   CHAVES
-========================= */
-
-.pix-box{
- margin-bottom:20px;
- padding:15px;
- border:1px solid var(--line);
- border-radius:19px;
- background:var(--bg);
-}
-
-.pix-head{
+.receiver-settings{
  display:flex;
  align-items:center;
  justify-content:space-between;
  gap:10px;
- margin-bottom:10px;
-}
-
-.pix-head-title{
- font-size:14px;
- font-weight:950;
-}
-
-.pix-head-sub{
- margin-top:3px;
- color:var(--muted);
- font-size:10px;
- font-weight:700;
-}
-
-.manage{
- padding:9px 11px;
- border-radius:12px;
+ padding:13px;
+ margin-bottom:20px;
+ border-radius:17px;
  background:var(--soft);
- color:var(--accent);
- font-size:11px;
- font-weight:950;
 }
 
-.key-select{
- width:100%;
- min-height:59px;
- border:2px solid var(--line);
- border-radius:16px;
- padding:9px 12px;
- outline:0;
- background:var(--card);
- color:var(--text);
- font-size:13px;
- font-weight:800;
-}
-
-.key-select:focus{
- border-color:var(--accent);
- box-shadow:
- 0 0 0 4px rgba(0,168,89,.08);
-}
-
-.selected-key{
- margin-top:9px;
+.receiver-info{
  display:flex;
  align-items:center;
  gap:10px;
- padding:10px 11px;
- border-radius:13px;
- background:var(--soft);
+ min-width:0;
 }
 
-.bank-icon{
- width:37px;
- height:37px;
- border-radius:11px;
+.receiver-mini-avatar{
+ width:42px;
+ height:42px;
+ flex:none;
+ border-radius:13px;
  display:grid;
  place-items:center;
  background:var(--accent);
  color:white;
- font-size:16px;
- font-weight:950;
- flex:none;
-}
-
-.selected-info{
- min-width:0;
-}
-
-.selected-bank{
- font-size:12px;
  font-weight:950;
 }
 
-.selected-key-text{
+.receiver-info small{
+ display:block;
  color:var(--muted);
  font-size:10px;
- margin-top:2px;
+ font-weight:800;
+}
+
+.receiver-info b{
+ display:block;
+ font-size:13px;
+ max-width:230px;
  overflow:hidden;
  text-overflow:ellipsis;
  white-space:nowrap;
 }
 
-/* =========================
-   VALOR
-========================= */
+.edit-pix{
+ padding:9px 11px;
+ border-radius:11px;
+ background:var(--card);
+ color:var(--accent);
+ font-size:11px;
+ font-weight:950;
+}
+
+/* VALOR */
 
 .label{
  display:flex;
@@ -367,8 +299,7 @@ button:active{
 
 .amount:focus-within{
  border-color:var(--accent);
- box-shadow:
- 0 0 0 4px rgba(0,168,89,.09);
+ box-shadow:0 0 0 4px rgba(0,168,89,.09);
 }
 
 .currency{
@@ -406,8 +337,7 @@ button:active{
  min-height:58px;
  margin-top:13px;
  border-radius:17px;
- background:
- linear-gradient(
+ background:linear-gradient(
  135deg,
  var(--accent),
  var(--accent2)
@@ -415,13 +345,10 @@ button:active{
  color:white;
  font-size:16px;
  font-weight:950;
- box-shadow:
- 0 11px 25px rgba(0,168,89,.20);
+ box-shadow:0 11px 25px rgba(0,168,89,.20);
 }
 
-/* =========================
-   RESULTADO
-========================= */
+/* RESULTADO */
 
 .result{
  display:none;
@@ -456,8 +383,7 @@ button:active{
  border:1px solid var(--line);
  border-radius:21px;
  background:white;
- box-shadow:
- 0 9px 28px rgba(0,0,0,.05);
+ box-shadow:0 9px 28px rgba(0,0,0,.05);
 }
 
 #qr{
@@ -501,12 +427,12 @@ button:active{
  font-size:15px;
 }
 
-.receiver .bank-name{
+.receiver-key{
  display:block;
- color:var(--accent);
+ margin-top:3px;
+ color:var(--muted);
  font-size:10px;
- font-weight:900;
- margin-top:2px;
+ word-break:break-all;
 }
 
 .copy-title{
@@ -550,10 +476,6 @@ textarea{
  padding:10px;
 }
 
-.action:hover{
- filter:brightness(.97);
-}
-
 .status{
  min-height:20px;
  margin-top:10px;
@@ -571,9 +493,7 @@ textarea{
  line-height:1.5;
 }
 
-/* =========================
-   HUD
-========================= */
+/* HUD */
 
 .hud{
  position:fixed;
@@ -599,8 +519,7 @@ textarea{
  color:var(--text);
  border-radius:30px 30px 18px 18px;
  padding:20px;
- box-shadow:
- 0 -20px 80px rgba(0,0,0,.35);
+ box-shadow:0 -20px 80px rgba(0,0,0,.35);
  animation:panelUp .22s ease-out;
 }
 
@@ -655,158 +574,6 @@ textarea{
  letter-spacing:.7px;
 }
 
-/* =========================
-   GERENCIADOR
-========================= */
-
-.key-list{
- display:grid;
- gap:9px;
-}
-
-.key-item{
- display:flex;
- align-items:center;
- gap:10px;
- padding:11px;
- border:1px solid var(--line);
- border-radius:16px;
- background:var(--bg);
-}
-
-.key-item-info{
- flex:1;
- min-width:0;
-}
-
-.key-item-name{
- font-size:13px;
- font-weight:950;
-}
-
-.key-item-bank{
- color:var(--accent);
- font-size:10px;
- font-weight:900;
- margin-top:2px;
-}
-
-.key-item-value{
- color:var(--muted);
- font-size:10px;
- overflow:hidden;
- text-overflow:ellipsis;
- white-space:nowrap;
- margin-top:3px;
-}
-
-.key-actions{
- display:flex;
- gap:5px;
-}
-
-.small-btn{
- width:34px;
- height:34px;
- border-radius:10px;
- background:var(--soft);
- color:var(--accent);
- font-size:15px;
-}
-
-.small-btn.delete{
- color:var(--danger);
-}
-
-.add-key{
- width:100%;
- min-height:52px;
- margin-top:10px;
- border-radius:15px;
- background:
- linear-gradient(
- 135deg,
- var(--accent),
- var(--accent2)
- );
- color:white;
- font-size:13px;
- font-weight:950;
-}
-
-/* =========================
-   FORM
-========================= */
-
-.form{
- display:none;
- margin-top:12px;
- padding:14px;
- border-radius:18px;
- background:var(--bg);
- border:1px solid var(--line);
-}
-
-.form.open{
- display:block;
-}
-
-.form label{
- display:block;
- margin:10px 0 6px;
- font-size:11px;
- color:var(--muted);
- font-weight:900;
-}
-
-.form input,
-.form select{
- width:100%;
- min-height:48px;
- border:1px solid var(--line);
- border-radius:13px;
- padding:10px 12px;
- outline:0;
- background:var(--card);
- color:var(--text);
-}
-
-.form input:focus,
-.form select:focus{
- border-color:var(--accent);
-}
-
-.form-buttons{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:8px;
- margin-top:12px;
-}
-
-.form-btn{
- min-height:47px;
- border-radius:13px;
- background:var(--soft);
- color:var(--accent);
- font-weight:900;
-}
-
-.form-btn.primary{
- background:var(--accent);
- color:white;
-}
-
-.empty{
- padding:20px 10px;
- text-align:center;
- color:var(--muted);
- font-size:12px;
-}
-
-/* =========================
-   TEMAS
-========================= */
-
 .themes{
  display:grid;
  grid-template-columns:1fr 1fr;
@@ -828,8 +595,7 @@ textarea{
 
 .theme.active{
  border-color:var(--accent);
- box-shadow:
- 0 0 0 1px var(--accent);
+ box-shadow:0 0 0 1px var(--accent);
 }
 
 .swatch{
@@ -840,33 +606,27 @@ textarea{
 }
 
 .green{
- background:
- linear-gradient(135deg,#00a859,#28d78b);
+ background:linear-gradient(135deg,#00a859,#28d78b);
 }
 
 .purple{
- background:
- linear-gradient(135deg,#7200b8,#bd4cff);
+ background:linear-gradient(135deg,#7200b8,#bd4cff);
 }
 
 .orange{
- background:
- linear-gradient(135deg,#ef5b00,#ffab55);
+ background:linear-gradient(135deg,#ef5b00,#ffab55);
 }
 
 .blue{
- background:
- linear-gradient(135deg,#006dcc,#45baff);
+ background:linear-gradient(135deg,#006dcc,#45baff);
 }
 
 .pink{
- background:
- linear-gradient(135deg,#df1267,#ff70ad);
+ background:linear-gradient(135deg,#df1267,#ff70ad);
 }
 
 .black{
- background:
- linear-gradient(135deg,#080b10,#5c687c);
+ background:linear-gradient(135deg,#080b10,#5c687c);
 }
 
 .theme b{
@@ -896,9 +656,7 @@ textarea{
  font-weight:900;
 }
 
-/* =========================
-   TEMAS
-========================= */
+/* TEMAS */
 
 body.purple{
  --accent:#820ad1;
@@ -961,20 +719,126 @@ body.dark .qr-card{
  background:white;
 }
 
-body.dark .pix-warning{
- background:#302914;
- border-color:#67531c;
- color:#ffe8a0;
+/* CADASTRO */
+
+.setup-overlay{
+ position:fixed;
+ inset:0;
+ z-index:10000;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:16px;
+ background:rgba(0,0,0,.68);
+ backdrop-filter:blur(12px);
 }
 
-body.dark .warning-button{
- background:#ffe8a0;
- color:#302914;
+.setup-overlay.open{
+ display:flex;
 }
 
-/* =========================
-   RESPONSIVO
-========================= */
+.setup{
+ width:min(100%,470px);
+ background:var(--card);
+ color:var(--text);
+ border-radius:28px;
+ padding:23px;
+ box-shadow:0 20px 80px rgba(0,0,0,.4);
+}
+
+.setup-icon{
+ width:55px;
+ height:55px;
+ display:grid;
+ place-items:center;
+ border-radius:17px;
+ background:var(--soft);
+ font-size:27px;
+ margin-bottom:13px;
+}
+
+.setup h2{
+ margin:0;
+ font-size:25px;
+}
+
+.setup p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.5;
+ margin:8px 0 20px;
+}
+
+.field{
+ margin-top:13px;
+}
+
+.field label{
+ display:block;
+ margin-bottom:7px;
+ font-size:12px;
+ font-weight:950;
+}
+
+.field input,
+.field select{
+ width:100%;
+ height:52px;
+ border:2px solid var(--line);
+ border-radius:15px;
+ outline:none;
+ padding:0 14px;
+ background:var(--card);
+ color:var(--text);
+}
+
+.field input:focus,
+.field select:focus{
+ border-color:var(--accent);
+}
+
+.key-help{
+ margin-top:6px;
+ color:var(--muted);
+ font-size:10px;
+ line-height:1.4;
+}
+
+.setup-error{
+ display:none;
+ color:var(--danger);
+ font-size:11px;
+ font-weight:800;
+ margin-top:8px;
+}
+
+.save-profile{
+ width:100%;
+ height:55px;
+ margin-top:18px;
+ border-radius:16px;
+ background:linear-gradient(
+ 135deg,
+ var(--accent),
+ var(--accent2)
+ );
+ color:white;
+ font-weight:950;
+ font-size:15px;
+}
+
+.reset-profile{
+ width:100%;
+ height:46px;
+ margin-top:8px;
+ border-radius:14px;
+ background:var(--soft);
+ color:var(--accent);
+ font-size:12px;
+ font-weight:900;
+}
+
+/* RESPONSIVO */
 
 @media(max-width:390px){
 
@@ -999,15 +863,8 @@ body.dark .warning-button{
   grid-template-columns:1fr;
  }
 
- .pix-warning{
-  align-items:flex-start;
- }
-
- .warning-button{
-  align-self:center;
- }
-
 }
+
 </style>
 </head>
 
@@ -1024,7 +881,6 @@ body.dark .warning-button{
 
 <div>
 <div class="brand-title">Pix Pay</div>
-
 <span class="brand-sub">
 Gerador de pagamento Pix
 </span>
@@ -1041,7 +897,6 @@ type="button">
 
 </header>
 
-<main class="card">
 
 <!-- AVISO -->
 
@@ -1053,149 +908,93 @@ id="pixWarning">
 ⚠️
 </div>
 
-<div class="warning-content">
+<div>
 
-<b>
-Cadastre sua chave Pix
-</b>
+<b>Configure seu Pix</b>
 
 <span>
-Adicione uma chave Pix válida para começar.
+Você ainda não cadastrou uma chave Pix.
+Toque em “Configurar Pix” para começar a receber pagamentos.
 </span>
 
 </div>
 
-<button
-class="warning-button"
-id="warningAdd"
-type="button">
-Adicionar
-</button>
-
 </div>
 
 
+<main class="card">
+
 <div class="hero">
 
-<h1>
-💚 Pague via Pix
-</h1>
+<h1>💚 Pague via Pix</h1>
 
 <p>
-Escolha a chave, coloque o valor e gere um QR Code Pix real para pagamento.
+Escolha qualquer valor e gere um QR Code Pix
+para pagamento.
 </p>
 
 </div>
 
 
-<!-- CHAVES -->
+<!-- RECEBEDOR -->
 
-<div class="pix-box">
+<div
+class="receiver-settings"
+id="receiverSettings">
 
-<div class="pix-head">
+<div class="receiver-info">
+
+<div
+class="receiver-mini-avatar"
+id="miniAvatar">
+?
+</div>
 
 <div>
 
-<div class="pix-head-title">
-🔑 Chave Pix
-</div>
+<small>Recebedor configurado</small>
 
-<div class="pix-head-sub">
-Escolha qual conta vai receber
+<b id="profileName">
+Nenhum nome cadastrado
+</b>
+
 </div>
 
 </div>
 
 <button
-class="manage"
-id="manageKeys"
+class="edit-pix"
+id="editPix"
 type="button">
-⚙️ Gerenciar
+⚙️ Editar
 </button>
 
 </div>
 
 
-<select
-class="key-select"
-id="keySelect">
-</select>
-
-
-<div class="selected-key">
-
-<div
-class="bank-icon"
-id="selectedBankIcon">
-🏦
-</div>
-
-<div class="selected-info">
-
-<div
-class="selected-bank"
-id="selectedBank">
-Banco
-</div>
-
-<div
-class="selected-key-text"
-id="selectedKeyText">
-Nenhuma chave cadastrada
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- VALOR -->
-
 <div class="label">
 
-<span>
-Valor do pagamento
-</span>
+<span>Valor do pagamento</span>
 
-<span>
-BRL
-</span>
+<span>BRL</span>
 
 </div>
 
 
 <div class="quick">
 
-<button data-value="5">
-R$ 5
-</button>
-
-<button data-value="10">
-R$ 10
-</button>
-
-<button data-value="20">
-R$ 20
-</button>
-
-<button data-value="50">
-R$ 50
-</button>
-
-<button data-value="100">
-R$ 100
-</button>
+<button data-value="5">R$ 5</button>
+<button data-value="10">R$ 10</button>
+<button data-value="20">R$ 20</button>
+<button data-value="50">R$ 50</button>
+<button data-value="100">R$ 100</button>
 
 </div>
 
 
 <div class="amount">
 
-<span class="currency">
-R$
-</span>
+<span class="currency">R$</span>
 
 <input
 id="amount"
@@ -1216,11 +1015,11 @@ id="error">
 class="generate"
 id="generate"
 type="button">
+
 🟢 Gerar QR Code Pix
+
 </button>
 
-
-<!-- RESULTADO -->
 
 <section
 class="result"
@@ -1228,9 +1027,7 @@ id="result">
 
 <div class="generated">
 
-<span class="check">
-✓
-</span>
+<span class="check">✓</span>
 
 <span id="amountText"></span>
 
@@ -1248,23 +1045,24 @@ alt="QR Code Pix">
 
 <div class="receiver">
 
-<div class="avatar">
-GP
+<div
+class="avatar"
+id="avatar">
+?
 </div>
 
 <div>
 
-<small>
-Recebedor
-</small>
+<small>Recebedor</small>
 
-<b>
-Gabriel Patryck
+<b id="receiverName">
+-
 </b>
 
 <span
-class="bank-name"
-id="receiverBank">
+class="receiver-key"
+id="receiverKey">
+-
 </span>
 
 </div>
@@ -1322,13 +1120,137 @@ id="status">
 <div class="note">
 
 O Pix é montado localmente com CRC16.
-O serviço externo serve somente para gerar a imagem do QR Code e não processa pagamentos.
+O serviço externo serve somente para gerar a
+imagem do QR Code e não processa pagamentos.
 
 </div>
 
 </main>
 
 </div>
+</div>
+
+
+<!-- ==================================================
+     CADASTRO PIX
+================================================== -->
+
+<div
+class="setup-overlay"
+id="setupOverlay">
+
+<div class="setup">
+
+<div class="setup-icon">
+💳
+</div>
+
+<h2>Configure seu Pix</h2>
+
+<p>
+Antes de gerar pagamentos, informe o nome que
+aparecerá no aplicativo e sua chave Pix.
+Esses dados ficam salvos somente neste aparelho.
+</p>
+
+
+<div class="field">
+
+<label>
+Nome do recebedor
+</label>
+
+<input
+id="nameInput"
+type="text"
+maxlength="80"
+autocomplete="name"
+placeholder="Ex.: Gabriel Patryck">
+
+</div>
+
+
+<div class="field">
+
+<label>
+Tipo da chave Pix
+</label>
+
+<select id="keyType">
+
+<option value="cpf">
+🇧🇷 CPF
+</option>
+
+<option value="cnpj">
+🏢 CNPJ
+</option>
+
+<option value="phone">
+📱 Telefone
+</option>
+
+<option value="email">
+✉️ E-mail
+</option>
+
+<option value="evp">
+🔑 Chave aleatória (EVP)
+</option>
+
+</select>
+
+</div>
+
+
+<div class="field">
+
+<label>
+Chave Pix
+</label>
+
+<input
+id="keyInput"
+type="text"
+autocomplete="off"
+placeholder="Digite sua chave Pix">
+
+<div
+class="key-help"
+id="keyHelp">
+Digite os números do CPF. A pontuação será colocada automaticamente.
+</div>
+
+</div>
+
+
+<div
+class="setup-error"
+id="setupError">
+</div>
+
+
+<button
+class="save-profile"
+id="saveProfile"
+type="button">
+
+💾 Salvar dados do Pix
+
+</button>
+
+
+<button
+class="reset-profile"
+id="cancelSetup"
+type="button">
+
+Cancelar
+
+</button>
+
+</div>
+
 </div>
 
 
@@ -1351,7 +1273,7 @@ id="hud">
 </div>
 
 <div class="panel-sub">
-Escolha o estilo e gerencie suas chaves Pix
+Escolha completamente o estilo do Pix Pay
 </div>
 
 </div>
@@ -1364,164 +1286,6 @@ id="closeHud">
 
 </div>
 
-
-<!-- GERENCIADOR -->
-
-<div class="section">
-
-<div class="section-title">
-🔑 Minhas chaves Pix
-</div>
-
-
-<div
-class="key-list"
-id="keyList">
-</div>
-
-
-<button
-class="add-key"
-id="openAddKey">
-➕ Adicionar nova chave Pix
-</button>
-
-
-<div
-class="form"
-id="keyForm">
-
-<label>
-Nome da chave
-</label>
-
-<input
-id="keyName"
-placeholder="Ex.: Minha conta Nubank">
-
-
-<label>
-Banco
-</label>
-
-<select id="keyBank">
-
-<option value="Nubank">
-💜 Nubank
-</option>
-
-<option value="Inter">
-🟠 Banco Inter
-</option>
-
-<option value="Itaú">
-🟧 Itaú
-</option>
-
-<option value="Bradesco">
-🔴 Bradesco
-</option>
-
-<option value="Caixa">
-🔵 Caixa
-</option>
-
-<option value="Santander">
-🔴 Santander
-</option>
-
-<option value="Mercado Pago">
-💙 Mercado Pago
-</option>
-
-<option value="PicPay">
-💚 PicPay
-</option>
-
-<option value="Banco do Brasil">
-💛 Banco do Brasil
-</option>
-
-<option value="C6 Bank">
-🖤 C6 Bank
-</option>
-
-<option value="PagBank">
-💙 PagBank
-</option>
-
-<option value="Outro">
-🏦 Outro banco
-</option>
-
-</select>
-
-
-<label>
-Tipo da chave
-</label>
-
-<select id="keyType">
-
-<option value="cpf">
-CPF
-</option>
-
-<option value="cnpj">
-CNPJ
-</option>
-
-<option value="email">
-E-mail
-</option>
-
-<option value="phone">
-Telefone
-</option>
-
-<option value="random">
-Chave aleatória
-</option>
-
-<option value="other">
-Outra
-</option>
-
-</select>
-
-
-<label>
-Chave Pix
-</label>
-
-<input
-id="keyValue"
-autocomplete="off"
-placeholder="Digite sua chave Pix">
-
-
-<div class="form-buttons">
-
-<button
-class="form-btn"
-id="cancelKey">
-Cancelar
-</button>
-
-<button
-class="form-btn primary"
-id="saveKey">
-💾 Salvar chave
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- TEMAS -->
 
 <div class="section">
 
@@ -1539,13 +1303,8 @@ data-theme="green">
 <span class="swatch green"></span>
 
 <span>
-<b>
-💚 Pix Verde
-</b>
-
-<small>
-Verde moderno
-</small>
+<b>💚 Pix Verde</b>
+<small>Verde moderno</small>
 </span>
 
 </button>
@@ -1558,13 +1317,8 @@ data-theme="purple">
 <span class="swatch purple"></span>
 
 <span>
-<b>
-🟣 Roxo Digital
-</b>
-
-<small>
-Estilo banco digital
-</small>
+<b>🟣 Roxo Digital</b>
+<small>Estilo banco digital</small>
 </span>
 
 </button>
@@ -1577,13 +1331,8 @@ data-theme="orange">
 <span class="swatch orange"></span>
 
 <span>
-<b>
-🟠 Laranja
-</b>
-
-<small>
-Vibrante e moderno
-</small>
+<b>🟠 Laranja</b>
+<small>Vibrante e moderno</small>
 </span>
 
 </button>
@@ -1596,13 +1345,8 @@ data-theme="blue">
 <span class="swatch blue"></span>
 
 <span>
-<b>
-🔵 Ocean
-</b>
-
-<small>
-Azul tecnológico
-</small>
+<b>🔵 Ocean</b>
+<small>Azul tecnológico</small>
 </span>
 
 </button>
@@ -1615,13 +1359,8 @@ data-theme="pink">
 <span class="swatch pink"></span>
 
 <span>
-<b>
-💗 Pink
-</b>
-
-<small>
-Moderno e diferente
-</small>
+<b>💗 Pink</b>
+<small>Moderno e diferente</small>
 </span>
 
 </button>
@@ -1634,13 +1373,8 @@ data-theme="dark">
 <span class="swatch black"></span>
 
 <span>
-<b>
-🌑 Midnight
-</b>
-
-<small>
-Escuro premium
-</small>
+<b>🌑 Midnight</b>
+<small>Escuro premium</small>
 </span>
 
 </button>
@@ -1649,8 +1383,6 @@ Escuro premium
 </div>
 </div>
 
-
-<!-- MODO -->
 
 <div class="section">
 
@@ -1686,829 +1418,750 @@ id="darkMode">
 
 
 /* =========================================
-   CONFIGURAÇÃO
+   DADOS
 ========================================= */
 
-const RECEIVER =
-"GABRIEL PATRYCK";
+let profile = null;
 
-const CITY =
-"ANANINDEUA";
+let currentPayload = "";
+let currentValue = 0;
+let currentQr = "";
 
-
-let currentPayload="";
-let currentValue=0;
-let currentQr="";
-let editingId=null;
-
-
-const $=
-id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
 
 /* =========================================
-   BANCOS
+   STORAGE
 ========================================= */
 
-function bankIcon(bank){
+function loadProfile(){
 
-const icons={
+ try{
 
-"Nubank":"💜",
+  const saved =
+   localStorage.getItem("pix_profile");
 
-"Inter":"🟠",
+  if(saved){
 
-"Itaú":"🟧",
+   profile = JSON.parse(saved);
 
-"Bradesco":"🔴",
+  }
 
-"Caixa":"🔵",
+ }catch(e){
 
-"Santander":"🔴",
+  profile = null;
 
-"Mercado Pago":"💙",
+ }
 
-"PicPay":"💚",
+ updateProfileUI();
 
-"Banco do Brasil":"💛",
+}
 
-"C6 Bank":"🖤",
 
-"PagBank":"💙",
+function saveProfileStorage(){
 
-"Outro":"🏦"
+ try{
 
-};
+  localStorage.setItem(
+   "pix_profile",
+   JSON.stringify(profile)
+  );
 
-return icons[bank]||"🏦";
+ }catch(e){}
 
 }
 
 
 /* =========================================
-   CHAVES
+   AVATAR
 ========================================= */
 
-const defaultKeys=[];
+function initials(name){
 
+ if(!name) return "?";
 
-function getKeys(){
+ const parts =
+  name.trim()
+  .split(/\s+/)
+  .filter(Boolean);
 
-try{
+ if(parts.length === 1){
 
-const data=
-JSON.parse(
-localStorage.getItem("pix_keys")
-);
+  return parts[0]
+   .substring(0,2)
+   .toUpperCase();
 
-if(Array.isArray(data)){
+ }
 
-return data;
-
-}
-
-}catch(e){}
-
-return defaultKeys;
-
-}
-
-
-function saveKeys(keys){
-
-try{
-
-localStorage.setItem(
-"pix_keys",
-JSON.stringify(keys)
-);
-
-}catch(e){}
-
-}
-
-
-function getSelectedId(){
-
-return(
-localStorage.getItem(
-"pix_selected_key"
-)||
-getKeys()[0]?.id
-);
-
-}
-
-
-function selectedKey(){
-
-const keys=
-getKeys();
-
-return(
-keys.find(
-x=>x.id===getSelectedId()
-)||
-keys[0]
-);
+ return (
+  parts[0][0] +
+  parts[parts.length-1][0]
+ ).toUpperCase();
 
 }
 
 
 /* =========================================
-   LIMPEZA
+   INTERFACE DO PERFIL
+========================================= */
+
+function updateProfileUI(){
+
+ const warning =
+  $("pixWarning");
+
+ if(!profile){
+
+  warning.classList.remove("hidden");
+
+  $("profileName").textContent =
+   "Nenhum nome cadastrado";
+
+  $("miniAvatar").textContent = "?";
+
+  return;
+
+ }
+
+ warning.classList.add("hidden");
+
+ $("profileName").textContent =
+  profile.name;
+
+ $("miniAvatar").textContent =
+  initials(profile.name);
+
+ $("receiverName").textContent =
+  profile.name;
+
+ $("receiverKey").textContent =
+  profile.displayKey;
+
+ $("avatar").textContent =
+  initials(profile.name);
+
+}
+
+
+/* =========================================
+   MÁSCARAS
 ========================================= */
 
 function onlyNumbers(value){
 
-return String(value)
-.replace(/\D/g,"");
+ return value.replace(/\D/g,"");
 
 }
 
 
-function cleanKey(value){
+function maskCPF(value){
 
-return String(value)
-.trim();
+ let v =
+  onlyNumbers(value)
+  .substring(0,11);
 
-}
+ if(v.length > 9){
 
+  return v.replace(
+   /^(\d{3})(\d{3})(\d{3})(\d{0,2}).*/,
+   "$1.$2.$3-$4"
+  );
 
-/* =========================================
-   VALIDAÇÃO DE E-MAIL
-========================================= */
+ }
 
-function validEmail(value){
+ if(v.length > 6){
 
-return /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-.test(value.trim());
+  return v.replace(
+   /^(\d{3})(\d{3})(\d{0,3}).*/,
+   "$1.$2.$3"
+  );
 
-}
+ }
 
+ if(v.length > 3){
 
-/* =========================================
-   CPF
-========================================= */
+  return v.replace(
+   /^(\d{3})(\d{0,3}).*/,
+   "$1.$2"
+  );
 
-function validCPF(value){
+ }
 
-const cpf=
-onlyNumbers(value);
-
-if(cpf.length!==11)
-return false;
-
-if(/^(\d)\1{10}$/.test(cpf))
-return false;
-
-let sum=0;
-
-for(let i=0;i<9;i++){
-
-sum+=
-Number(cpf[i])*
-(10-i);
-
-}
-
-let digit=
-(sum*10)%11;
-
-if(digit===10)
-digit=0;
-
-if(
-digit!==Number(cpf[9])
-)
-return false;
-
-sum=0;
-
-for(let i=0;i<10;i++){
-
-sum+=
-Number(cpf[i])*
-(11-i);
-
-}
-
-digit=
-(sum*10)%11;
-
-if(digit===10)
-digit=0;
-
-return(
-digit===
-Number(cpf[10])
-);
+ return v;
 
 }
 
 
-/* =========================================
-   CNPJ
-========================================= */
+function maskCNPJ(value){
 
-function validCNPJ(value){
+ let v =
+  onlyNumbers(value)
+  .substring(0,14);
 
-const cnpj=
-onlyNumbers(value);
+ if(v.length > 12){
 
-if(cnpj.length!==14)
-return false;
+  return v.replace(
+   /^(\d{2})(\d{3})(\d{3})(\d{4})(\d{0,2}).*/,
+   "$1.$2.$3/$4-$5"
+  );
 
-if(/^(\d)\1{13}$/.test(cnpj))
-return false;
+ }
 
-let length=12;
+ if(v.length > 8){
 
-let numbers=
-cnpj.substring(
-0,
-length
-);
+  return v.replace(
+   /^(\d{2})(\d{3})(\d{3})(\d{0,4}).*/,
+   "$1.$2.$3/$4"
+  );
 
-let position=5;
+ }
 
-let sum=0;
+ if(v.length > 5){
 
-for(
-let i=0;
-i<length;
-i++
-){
+  return v.replace(
+   /^(\d{2})(\d{3})(\d{0,3}).*/,
+   "$1.$2.$3"
+  );
 
-sum+=
-Number(numbers[i])*
-position;
+ }
 
-position--;
+ if(v.length > 2){
 
-if(position<2)
-position=9;
+  return v.replace(
+   /^(\d{2})(\d{0,3}).*/,
+   "$1.$2"
+  );
 
-}
+ }
 
-let result=
-sum%11<2
-?0
-:11-(sum%11);
-
-if(
-result!==Number(cnpj[12])
-)
-return false;
-
-
-length=13;
-
-numbers=
-cnpj.substring(
-0,
-length
-);
-
-position=6;
-
-sum=0;
-
-for(
-let i=0;
-i<length;
-i++
-){
-
-sum+=
-Number(numbers[i])*
-position;
-
-position--;
-
-if(position<2)
-position=9;
+ return v;
 
 }
 
-result=
-sum%11<2
-?0
-:11-(sum%11);
 
-return(
-result===
-Number(cnpj[13])
-);
+function maskPhone(value){
+
+ let v =
+  onlyNumbers(value);
+
+ if(v.startsWith("55") && v.length > 11){
+
+  v = v.substring(2);
+
+ }
+
+ v = v.substring(0,11);
+
+ if(v.length > 7){
+
+  return v.replace(
+   /^(\d{2})(\d{5})(\d{0,4}).*/,
+   "($1) $2-$3"
+  );
+
+ }
+
+ if(v.length > 2){
+
+  return v.replace(
+   /^(\d{2})(\d{0,5}).*/,
+   "($1) $2"
+  );
+
+ }
+
+ return v;
 
 }
 
 
 /* =========================================
-   TELEFONE
+   ATUALIZA AJUDA
 ========================================= */
 
-function validPhone(value){
+function updateKeyHelp(){
 
-const phone=
-onlyNumbers(value);
+ const type =
+  $("keyType").value;
 
-return(
-phone.length===10||
-phone.length===11
-);
+ const input =
+  $("keyInput");
+
+ const help =
+  $("keyHelp");
+
+ if(type==="cpf"){
+
+  input.placeholder =
+   "Ex.: 052.123.456-78";
+
+  help.textContent =
+   "Digite os números do CPF. Os pontos e o hífen aparecem automaticamente.";
+
+ }
+
+ else if(type==="cnpj"){
+
+  input.placeholder =
+   "Ex.: 12.345.678/0001-90";
+
+  help.textContent =
+   "Digite os números do CNPJ. A pontuação aparece automaticamente.";
+
+ }
+
+ else if(type==="phone"){
+
+  input.placeholder =
+   "Ex.: (91) 91234-5678";
+
+  help.textContent =
+   "Digite o telefone brasileiro. A máscara será aplicada automaticamente.";
+
+ }
+
+ else if(type==="email"){
+
+  input.placeholder =
+   "Ex.: exemplo@email.com";
+
+  help.textContent =
+   "Digite o e-mail exatamente como ele está cadastrado no Pix.";
+
+ }
+
+ else{
+
+  input.placeholder =
+   "Ex.: chave aleatória de 32 caracteres";
+
+  help.textContent =
+   "Cole a chave aleatória exatamente como foi fornecida pelo banco.";
+
+ }
 
 }
 
 
 /* =========================================
-   CHAVE ALEATÓRIA
+   CHAVE NORMALIZADA
 ========================================= */
 
-function validRandomPix(value){
+function normalizeKey(type,key){
 
-return /^[a-f0-9]{32}$/i
-.test(
-value.trim()
-);
+ if(type==="cpf" || type==="cnpj"){
+
+  return onlyNumbers(key);
+
+ }
+
+ if(type==="phone"){
+
+  let n =
+   onlyNumbers(key);
+
+  if(n.startsWith("55")){
+
+   return "+" + n;
+
+  }
+
+  return "+55" + n;
+
+ }
+
+ return key.trim();
 
 }
 
 
 /* =========================================
-   VALIDADE
+   VALIDAÇÃO
 ========================================= */
 
-function validPixKey(
-key,
-type
-){
+function validCPF(cpf){
 
-const value=
-cleanKey(key);
+ cpf =
+  onlyNumbers(cpf);
 
-if(!value)
-return false;
+ if(cpf.length !== 11)
+  return false;
 
-switch(type){
+ if(/^(\d)\1+$/.test(cpf))
+  return false;
 
-case "email":
+ let sum = 0;
 
-return validEmail(value);
+ for(let i=0;i<9;i++){
 
-case "cpf":
+  sum +=
+   Number(cpf[i]) *
+   (10-i);
 
-return validCPF(value);
+ }
 
-case "cnpj":
+ let digit =
+  (sum*10)%11;
 
-return validCNPJ(value);
+ if(digit===10)
+  digit=0;
 
-case "phone":
+ if(digit !== Number(cpf[9]))
+  return false;
 
-return validPhone(value);
+ sum=0;
 
-case "random":
+ for(let i=0;i<10;i++){
 
-return validRandomPix(value);
+  sum +=
+   Number(cpf[i]) *
+   (11-i);
 
-case "other":
+ }
 
-return value.length>=3;
+ digit =
+  (sum*10)%11;
 
-default:
+ if(digit===10)
+  digit=0;
 
-return false;
+ return digit ===
+  Number(cpf[10]);
 
 }
+
+
+function validCNPJ(cnpj){
+
+ cnpj =
+  onlyNumbers(cnpj);
+
+ if(cnpj.length!==14)
+  return false;
+
+ if(/^(\d)\1+$/.test(cnpj))
+  return false;
+
+ let length=12;
+ let numbers=
+  cnpj.substring(0,length);
+ let digits=
+  cnpj.substring(length);
+
+ let sum=0;
+ let pos=5;
+
+ for(let i=0;i<length;i++){
+
+  sum +=
+   Number(numbers[i])*pos;
+
+  pos--;
+
+  if(pos<2)
+   pos=9;
+
+ }
+
+ let digit =
+  sum%11<2
+  ?0
+  :11-(sum%11);
+
+ if(digit !== Number(digits[0]))
+  return false;
+
+ length=13;
+ numbers=
+  cnpj.substring(0,length);
+
+ sum=0;
+ pos=6;
+
+ for(let i=0;i<length;i++){
+
+  sum +=
+   Number(numbers[i])*pos;
+
+  pos--;
+
+  if(pos<2)
+   pos=9;
+
+ }
+
+ digit =
+  sum%11<2
+  ?0
+  :11-(sum%11);
+
+ return digit ===
+  Number(digits[1]);
+
+}
+
+
+function validEmail(email){
+
+ return /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  .test(email.trim());
+
+}
+
+
+function validPhone(phone){
+
+ const n =
+  onlyNumbers(phone);
+
+ return (
+  n.length===10 ||
+  n.length===11 ||
+  n.length===12 ||
+  n.length===13
+ );
+
+}
+
+
+function validKey(type,key){
+
+ if(type==="cpf")
+  return validCPF(key);
+
+ if(type==="cnpj")
+  return validCNPJ(key);
+
+ if(type==="phone")
+  return validPhone(key);
+
+ if(type==="email")
+  return validEmail(key);
+
+ if(type==="evp")
+  return key.trim().length===32;
+
+ return false;
 
 }
 
 
 /* =========================================
-   AVISO
+   FORMATA CHAVE PARA EXIBIÇÃO
 ========================================= */
 
-function hasValidSavedPix(){
+function displayKey(type,key){
 
-return getKeys().some(
-key=>
-validPixKey(
-key.key,
-key.type
-)
-);
+ if(type==="cpf")
+  return maskCPF(key);
 
-}
+ if(type==="cnpj")
+  return maskCNPJ(key);
 
+ if(type==="phone")
+  return maskPhone(key);
 
-function updatePixWarning(){
-
-const warning=
-$("pixWarning");
-
-if(
-hasValidSavedPix()
-){
-
-warning.classList.remove(
-"show"
-);
-
-}else{
-
-warning.classList.add(
-"show"
-);
-
-}
+ return key;
 
 }
 
 
 /* =========================================
-   ESCAPAR HTML
+   CADASTRO
 ========================================= */
 
-function escapeHTML(value){
+function openSetup(){
 
-return String(value)
+ $("setupOverlay")
+  .classList.add("open");
 
-.replace(
-/&/g,
-"&amp;"
-)
+ if(profile){
 
-.replace(
-/</g,
-"&lt;"
-)
+  $("nameInput").value =
+   profile.name;
 
-.replace(
-/>/g,
-"&gt;"
-)
+  $("keyType").value =
+   profile.type;
 
-.replace(
-/"/g,
-"&quot;"
-)
+  $("keyInput").value =
+   profile.displayKey;
 
-.replace(
-/'/g,
-"&#039;"
-);
+ }
+
+ updateKeyHelp();
 
 }
 
 
-/* =========================================
-   RENDERIZAR CHAVES
-========================================= */
+function closeSetup(){
 
-function renderKeys(){
-
-const keys=
-getKeys();
-
-const select=
-$("keySelect");
-
-const list=
-$("keyList");
-
-select.innerHTML="";
-list.innerHTML="";
-
-
-if(!keys.length){
-
-const option=
-document.createElement("option");
-
-option.textContent=
-"Nenhuma chave cadastrada";
-
-option.value="";
-
-select.appendChild(option);
-
-list.innerHTML=
-`
-<div class="empty">
-⚠️ Nenhuma chave Pix cadastrada.
-<br>
-Adicione uma chave para começar.
-</div>
-`;
-
-updateSelectedInfo();
-
-updatePixWarning();
-
-return;
+ $("setupOverlay")
+  .classList.remove("open");
 
 }
 
 
-let selected=
-getSelectedId();
-
-if(
-!keys.some(
-key=>key.id===selected
-)
-){
-
-selected=
-keys[0].id;
-
-localStorage.setItem(
-"pix_selected_key",
-selected
-);
-
-}
+$("editPix").onclick =
+ openSetup;
 
 
-keys.forEach(key=>{
+$("cancelSetup").onclick = ()=>{
 
-const option=
-document.createElement("option");
+ if(profile){
 
-option.value=
-key.id;
+  closeSetup();
 
-option.textContent=
-`${bankIcon(key.bank)} ${key.name} — ${key.bank}`;
-
-if(
-key.id===selected
-){
-
-option.selected=true;
-
-}
-
-select.appendChild(option);
-
-
-/* ITEM */
-
-const item=
-document.createElement("div");
-
-item.className=
-"key-item";
-
-item.innerHTML=`
-
-<div class="bank-icon">
-${bankIcon(key.bank)}
-</div>
-
-<div class="key-item-info">
-
-<div class="key-item-name">
-${escapeHTML(key.name)}
-</div>
-
-<div class="key-item-bank">
-${bankIcon(key.bank)}
-${escapeHTML(key.bank)}
-</div>
-
-<div class="key-item-value">
-${escapeHTML(key.key)}
-</div>
-
-</div>
-
-<div class="key-actions">
-
-<button
-class="small-btn"
-title="Usar"
-data-use="${key.id}">
-✓
-</button>
-
-<button
-class="small-btn"
-title="Editar"
-data-edit="${key.id}">
-✏️
-</button>
-
-<button
-class="small-btn delete"
-title="Excluir"
-data-delete="${key.id}">
-🗑️
-</button>
-
-</div>
-`;
-
-list.appendChild(item);
-
-});
-
-
-updateSelectedInfo();
-
-updatePixWarning();
-
-
-/* USAR */
-
-document
-.querySelectorAll("[data-use]")
-.forEach(button=>{
-
-button.onclick=()=>{
-
-localStorage.setItem(
-"pix_selected_key",
-button.dataset.use
-);
-
-renderKeys();
-
-status(
-"Chave Pix selecionada! 🔑"
-);
+ }
 
 };
 
-});
 
+$("keyType").onchange = ()=>{
 
-/* EDITAR */
+ $("keyInput").value = "";
 
-document
-.querySelectorAll("[data-edit]")
-.forEach(button=>{
-
-button.onclick=()=>{
-
-const key=
-getKeys().find(
-item=>
-item.id===
-button.dataset.edit
-);
-
-if(!key)
-return;
-
-editingId=
-key.id;
-
-$("keyName").value=
-key.name;
-
-$("keyBank").value=
-key.bank;
-
-$("keyType").value=
-key.type;
-
-$("keyValue").value=
-key.key;
-
-$("keyForm")
-.classList.add("open");
+ updateKeyHelp();
 
 };
 
-});
 
+$("keyInput").addEventListener(
+ "input",
+ ()=>{
 
-/* EXCLUIR */
+  const type =
+   $("keyType").value;
 
-document
-.querySelectorAll("[data-delete]")
-.forEach(button=>{
+  let value =
+   $("keyInput").value;
 
-button.onclick=()=>{
+  if(type==="cpf")
+   value=maskCPF(value);
 
-const keys=
-getKeys();
+  if(type==="cnpj")
+   value=maskCNPJ(value);
 
-if(
-!confirm(
-"Excluir esta chave Pix?"
-)
-){
+  if(type==="phone")
+   value=maskPhone(value);
 
-return;
+  $("keyInput").value=value;
 
-}
-
-const id=
-button.dataset.delete;
-
-const newKeys=
-keys.filter(
-key=>key.id!==id
+ }
 );
 
-saveKeys(newKeys);
+
+/* =========================================
+   SALVAR PERFIL
+========================================= */
+
+$("saveProfile").onclick = ()=>{
+
+ const name =
+  $("nameInput")
+  .value
+  .trim();
+
+ const type =
+  $("keyType").value;
+
+ const input =
+  $("keyInput").value
+  .trim();
 
 
-if(
-getSelectedId()===id
-){
-
-if(newKeys.length){
-
-localStorage.setItem(
-"pix_selected_key",
-newKeys[0].id
-);
-
-}else{
-
-localStorage.removeItem(
-"pix_selected_key"
-);
-
-}
-
-}
+ $("setupError").style.display =
+  "none";
 
 
-renderKeys();
+ if(name.length < 2){
 
-$("result").style.display=
-"none";
+  $("setupError").textContent =
+   "Digite um nome válido.";
+
+  $("setupError").style.display =
+   "block";
+
+  return;
+
+ }
+
+
+ if(!validKey(type,input)){
+
+  let message =
+   "Digite uma chave Pix válida.";
+
+  if(type==="cpf")
+   message="Digite um CPF válido.";
+
+  if(type==="cnpj")
+   message="Digite um CNPJ válido.";
+
+  if(type==="phone")
+   message="Digite um telefone válido.";
+
+  if(type==="email")
+   message="Digite um e-mail válido.";
+
+  if(type==="evp")
+   message="A chave aleatória deve possuir 32 caracteres.";
+
+  $("setupError").textContent =
+   message;
+
+  $("setupError").style.display =
+   "block";
+
+  return;
+
+ }
+
+
+ profile={
+
+  name:name,
+
+  type:type,
+
+  key:normalizeKey(
+   type,
+   input
+  ),
+
+  displayKey:
+   displayKey(
+    type,
+    input
+   )
+
+ };
+
+
+ saveProfileStorage();
+
+ updateProfileUI();
+
+ closeSetup();
+
+ status(
+  "Pix configurado com sucesso! ✅"
+ );
 
 };
 
-});
-
-}
-
 
 /* =========================================
-   INFO DA CHAVE
+   BR CODE
 ========================================= */
 
-function updateSelectedInfo(){
+function tlv(id,value){
 
-const key=
-selectedKey();
-
-if(!key){
-
-$("selectedBank").textContent=
-"Nenhuma chave";
-
-$("selectedBankIcon").textContent=
-"⚠️";
-
-$("selectedKeyText").textContent=
-"Cadastre uma chave Pix";
-
-$("receiverBank").textContent=
-"";
-
-return;
-
-}
-
-
-$("selectedBank").textContent=
-`${bankIcon(key.bank)} ${key.bank}`;
-
-$("selectedBankIcon").textContent=
-bankIcon(key.bank);
-
-$("selectedKeyText").textContent=
-key.key;
-
-$("receiverBank").textContent=
-`${bankIcon(key.bank)} ${key.bank}`;
-
-}
-
-
-/* =========================================
-   TLV
-========================================= */
-
-function tlv(
-id,
-value
-){
-
-return(
-id+
-String(value.length)
-.padStart(2,"0")+
-value
-);
+ return (
+  id +
+  String(value.length)
+   .padStart(2,"0") +
+  value
+ );
 
 }
 
@@ -2519,47 +2172,36 @@ value
 
 function crc16(text){
 
-let crc=0xFFFF;
+ let crc=0xFFFF;
 
-for(
-let i=0;
-i<text.length;
-i++
-){
+ for(let i=0;i<text.length;i++){
 
-crc^=
-text.charCodeAt(i)<<8;
+  crc ^=
+   text.charCodeAt(i)<<8;
 
-for(
-let j=0;
-j<8;
-j++
-){
+  for(let j=0;j<8;j++){
 
-if(
-crc&0x8000
-){
+   if(crc&0x8000){
 
-crc=
-(
-(crc<<1)^0x1021
-)&0xFFFF;
+    crc=
+     ((crc<<1)^0x1021)
+     &0xFFFF;
 
-}else{
+   }else{
 
-crc=
-(crc<<1)&0xFFFF;
+    crc=
+     (crc<<1)&0xFFFF;
 
-}
+   }
 
-}
+  }
 
-}
+ }
 
-return crc
-.toString(16)
-.toUpperCase()
-.padStart(4,"0");
+ return crc
+  .toString(16)
+  .toUpperCase()
+  .padStart(4,"0");
 
 }
 
@@ -2570,379 +2212,335 @@ return crc
 
 function parseMoney(input){
 
-let s=
-String(input)
-.trim()
-.replace(/\s/g,"")
-.replace(/^R\$/i,"");
+ let s=
+  String(input)
+   .trim()
+   .replace(/\s/g,"")
+   .replace(/^R\$/i,"");
 
-if(!s)
-return NaN;
+ if(!s)
+  return NaN;
 
-if(
-s.includes(",")&&
-s.includes(".")
-){
+ if(
+  s.includes(",") &&
+  s.includes(".")
+ ){
 
-if(
-s.lastIndexOf(",")>
-s.lastIndexOf(".")
-){
+  if(
+   s.lastIndexOf(",") >
+   s.lastIndexOf(".")
+  ){
 
-s=
-s.replace(/\./g,"")
-.replace(",", ".");
+   s=
+    s.replace(/\./g,"")
+     .replace(",", ".");
 
-}else{
+  }else{
 
-s=
-s.replace(/,/g,"");
+   s=
+    s.replace(/,/g,"");
 
-}
+  }
 
-}else if(
-s.includes(",")
-){
+ }else if(
+  s.includes(",")
+ ){
 
-s=
-s.replace(",", ".");
+  s=
+   s.replace(",", ".");
 
-}
+ }
 
-if(
-!/^\d+(\.\d{1,2})?$/.test(s)
-){
+ if(
+  !/^\d+(\.\d{1,2})?$/.test(s)
+ )
+  return NaN;
 
-return NaN;
-
-}
-
-return Number(s);
+ return Number(s);
 
 }
 
 
 function moneyBR(value){
 
-return value.toLocaleString(
-"pt-BR",
-{
-minimumFractionDigits:2,
-maximumFractionDigits:2
-}
-);
+ return value.toLocaleString(
+  "pt-BR",
+  {
+   minimumFractionDigits:2,
+   maximumFractionDigits:2
+  }
+ );
 
 }
 
 
 /* =========================================
-   GERAR PIX
+   PIX
 ========================================= */
 
 function buildPix(value){
 
-const key=
-selectedKey();
-
-if(!key){
-
-throw new Error(
-"Nenhuma chave Pix cadastrada."
-);
-
-}
+ if(!profile)
+  throw new Error(
+   "PIX_NOT_CONFIGURED"
+  );
 
 
-/*
- O campo 26 contém exatamente
- a chave escolhida pelo usuário.
-*/
+ /*
+  O valor da chave é o valor normalizado.
+  O nome do recebedor é o nome cadastrado
+  no próprio app.
+ */
 
-const merchantAccount=
+ const merchantAccount =
 
-tlv(
-"00",
-"BR.GOV.BCB.PIX"
-)+
+  tlv(
+   "00",
+   "BR.GOV.BCB.PIX"
+  )
 
-tlv(
-"01",
-key.key
-);
+  +
 
-
-const additional=
-tlv(
-"05",
-"***"
-);
+  tlv(
+   "01",
+   profile.key
+  );
 
 
-const payload=
-
-tlv(
-"00",
-"01"
-)+
-
-tlv(
-"01",
-"12"
-)+
-
-tlv(
-"26",
-merchantAccount
-)+
-
-tlv(
-"52",
-"0000"
-)+
-
-tlv(
-"53",
-"986"
-)+
-
-tlv(
-"54",
-value.toFixed(2)
-)+
-
-tlv(
-"58",
-"BR"
-)+
-
-tlv(
-"59",
-RECEIVER
-)+
-
-tlv(
-"60",
-CITY
-)+
-
-tlv(
-"62",
-additional
-);
+ const additional =
+  tlv(
+   "05",
+   "***"
+  );
 
 
-const crcInput=
-payload+"6304";
+ const payload =
+
+  tlv(
+   "00",
+   "01"
+  )
+
+  +
+
+  tlv(
+   "01",
+   "12"
+  )
+
+  +
+
+  tlv(
+   "26",
+   merchantAccount
+  )
+
+  +
+
+  tlv(
+   "52",
+   "0000"
+  )
+
+  +
+
+  tlv(
+   "53",
+   "986"
+  )
+
+  +
+
+  tlv(
+   "54",
+   value.toFixed(2)
+  )
+
+  +
+
+  tlv(
+   "58",
+   "BR"
+  )
+
+  +
+
+  tlv(
+   "59",
+   profile.name
+  )
+
+  +
+
+  tlv(
+   "60",
+   "BRASIL"
+  )
+
+  +
+
+  tlv(
+   "62",
+   additional
+  );
 
 
-return(
-crcInput+
-crc16(crcInput)
-);
+ const crcInput =
+  payload+"6304";
+
+
+ return (
+  crcInput+
+  crc16(crcInput)
+ );
 
 }
 
 
 /* =========================================
-   QR CODE
+   QR
 ========================================= */
 
 function makeQrUrl(payload){
 
-return(
-"https://api.qrserver.com/v1/create-qr-code/"+
-"?size=1000x1000"+
-"&margin=30"+
-"&format=png"+
-"&data="+
-encodeURIComponent(payload)
-);
+ return (
+  "https://api.qrserver.com/v1/create-qr-code/"+
+  "?size=1000x1000"+
+  "&margin=30"+
+  "&format=png"+
+  "&data="+
+  encodeURIComponent(payload)
+ );
 
 }
 
 
 /* =========================================
-   ERRO / STATUS
+   ERRO
 ========================================= */
 
 function showError(text){
 
-const error=
-$("error");
+ const e =
+  $("error");
 
-error.textContent=
-text||"";
+ e.textContent =
+  text||"";
 
-error.style.display=
-text
-?"block"
-:"none";
+ e.style.display =
+  text
+  ?"block"
+  :"none";
 
 }
 
 
 function status(text){
 
-$("status").textContent=
-text||"";
+ $("status").textContent =
+  text||"";
 
 }
 
 
 /* =========================================
-   GERAR QR
+   GERAR
 ========================================= */
 
-$("generate").onclick=()=>{
+$("generate").onclick = ()=>{
 
-const key=
-selectedKey();
+ if(!profile){
 
+  showError(
+   "Configure primeiro sua chave Pix."
+  );
 
-if(!key){
+  openSetup();
 
-showError(
-"⚠️ Cadastre uma chave Pix primeiro."
-);
+  return;
 
-$("pixWarning")
-.classList.add("show");
-
-return;
-
-}
+ }
 
 
-if(
-!validPixKey(
-key.key,
-key.type
-)
-){
-
-showError(
-"⚠️ A chave selecionada não está em um formato válido."
-);
-
-return;
-
-}
+ const value =
+  parseMoney(
+   $("amount").value
+  );
 
 
-const value=
-parseMoney(
-$("amount").value
-);
+ if(
+  !Number.isFinite(value) ||
+  value<=0
+ ){
+
+  showError(
+   "Digite um valor válido maior que zero. Ex.: 10,50"
+  );
+
+  return;
+
+ }
 
 
-if(
-!Number.isFinite(value)||
-value<=0
-){
+ showError("");
 
-showError(
-"Digite um valor válido maior que zero. Ex.: 10,50"
-);
+ currentValue=value;
 
-return;
+ try{
 
-}
+  currentPayload =
+   buildPix(value);
 
+ }catch(e){
 
-if(
-value>999999999
-){
+  showError(
+   "Não foi possível montar o Pix."
+  );
 
-showError(
-"O valor informado é muito alto."
-);
+  return;
 
-return;
-
-}
+ }
 
 
-showError("");
+ currentQr =
+  makeQrUrl(
+   currentPayload
+  );
 
 
-currentValue=
-value;
+ $("amountText").textContent =
+  "QR Code gerado para R$ "+
+  moneyBR(value);
 
 
-try{
-
-currentPayload=
-buildPix(value);
-
-}catch(error){
-
-showError(
-error.message
-);
-
-return;
-
-}
+ $("payload").value =
+  currentPayload;
 
 
-currentQr=
-makeQrUrl(
-currentPayload
-);
+ $("qr").src =
+  currentQr;
 
 
-$("amountText").textContent=
-"QR Code gerado para R$ "+
-moneyBR(value);
+ $("receiverName").textContent =
+  profile.name;
 
 
-$("payload").value=
-currentPayload;
+ $("receiverKey").textContent =
+  profile.displayKey;
 
 
-$("qr").src=
-currentQr;
+ $("avatar").textContent =
+  initials(profile.name);
 
 
-$("receiverBank").textContent=
-`${bankIcon(key.bank)} ${key.bank}`;
+ $("result").style.display =
+  "block";
 
 
-$("result").style.display=
-"block";
-
-
-$("result").scrollIntoView({
-behavior:"smooth",
-block:"start"
-});
-
-};
-
-
-/* =========================================
-   TROCAR CHAVE
-========================================= */
-
-$("keySelect").onchange=()=>{
-
-const id=
-$("keySelect").value;
-
-localStorage.setItem(
-"pix_selected_key",
-id
-);
-
-updateSelectedInfo();
-
-$("result").style.display=
-"none";
-
-currentPayload="";
-currentQr="";
-
-status("");
+ $("result").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
 
 };
 
@@ -2952,63 +2550,62 @@ status("");
 ========================================= */
 
 document
-.querySelectorAll(
-".quick button"
-)
-.forEach(button=>{
+ .querySelectorAll(".quick button")
+ .forEach(button=>{
 
-button.onclick=()=>{
+  button.onclick=()=>{
 
-$("amount").value=
-button.dataset.value+
-",00";
+   $("amount").value =
+    button.dataset.value+
+    ",00";
 
-};
+  };
 
-});
+ });
 
 
 /* =========================================
    COPIAR
 ========================================= */
 
-$("copy").onclick=
-async()=>{
+$("copy").onclick =
+ async()=>{
 
-if(!currentPayload)
-return;
+  if(!currentPayload)
+   return;
 
-try{
+  try{
 
-if(navigator.clipboard){
+   if(navigator.clipboard){
 
-await navigator.clipboard.writeText(
-currentPayload
-);
+    await navigator.clipboard
+     .writeText(
+      currentPayload
+     );
 
-}else{
+   }else{
 
-$("payload").select();
+    $("payload").select();
 
-document.execCommand(
-"copy"
-);
+    document.execCommand(
+     "copy"
+    );
 
-}
+   }
 
-status(
-"Pix Copia e Cola copiado! 📋"
-);
+   status(
+    "Pix Copia e Cola copiado! 📋"
+   );
 
-}catch(error){
+  }catch(e){
 
-status(
-"Não foi possível copiar automaticamente."
-);
+   status(
+    "Não foi possível copiar automaticamente."
+   );
 
-}
+  }
 
-};
+ };
 
 
 /* =========================================
@@ -3017,212 +2614,205 @@ status(
 
 function filename(){
 
-return(
-"pix-qr-"+
-currentValue
-.toFixed(2)
-.replace(".","-")+
-".png"
-);
+ return (
+  "pix-qr-"+
+  currentValue
+   .toFixed(2)
+   .replace(".","-")+
+  ".png"
+ );
 
 }
 
 
 async function downloadBlob(){
 
-const response=
-await fetch(
-currentQr,
-{
-cache:"no-store"
-}
-);
+ const response =
+  await fetch(
+   currentQr,
+   {
+    cache:"no-store"
+   }
+  );
 
-if(!response.ok)
-throw new Error();
+ if(!response.ok)
+  throw new Error();
 
-return response.blob();
-
-}
-
-
-$("save").onclick=
-async()=>{
-
-if(!currentPayload)
-return;
-
-status(
-"Preparando PNG 1000 × 1000..."
-);
-
-try{
-
-const blob=
-await downloadBlob();
-
-const url=
-URL.createObjectURL(blob);
-
-const link=
-document.createElement("a");
-
-link.href=
-url;
-
-link.download=
-filename();
-
-document.body.appendChild(
-link
-);
-
-link.click();
-
-link.remove();
-
-setTimeout(
-()=>{
-URL.revokeObjectURL(
-url
-);
-},
-4000
-);
-
-status(
-"PNG 1000 × 1000 pronto! 🖼️"
-);
-
-}catch(error){
-
-const opened=
-window.open(
-currentQr,
-"_blank"
-);
-
-if(opened){
-
-status(
-"A imagem abriu. Use “Baixar imagem”."
-);
-
-}else{
-
-status(
-"Abra o QR Code e use “Baixar imagem”."
-);
+ return response.blob();
 
 }
 
-}
 
-};
+$("save").onclick =
+ async()=>{
+
+  if(!currentPayload)
+   return;
+
+  status(
+   "Preparando PNG 1000 × 1000..."
+  );
+
+  try{
+
+   const blob =
+    await downloadBlob();
+
+   const url =
+    URL.createObjectURL(blob);
+
+   const link =
+    document.createElement("a");
+
+   link.href=url;
+
+   link.download =
+    filename();
+
+   document.body.appendChild(link);
+
+   link.click();
+
+   link.remove();
+
+   setTimeout(
+    ()=>{
+     URL.revokeObjectURL(url);
+    },
+    4000
+   );
+
+   status(
+    "PNG 1000 × 1000 pronto! 🖼️"
+   );
+
+  }catch(e){
+
+   const opened =
+    window.open(
+     currentQr,
+     "_blank"
+    );
+
+   if(opened){
+
+    status(
+     "A imagem abriu. Use “Baixar imagem”."
+    );
+
+   }else{
+
+    status(
+     "Abra o QR Code e use “Baixar imagem”."
+    );
+
+   }
+
+  }
+
+ };
 
 
 /* =========================================
    COMPARTILHAR
 ========================================= */
 
-$("share").onclick=
-async()=>{
+$("share").onclick =
+ async()=>{
 
-if(!currentPayload)
-return;
+  if(!currentPayload)
+   return;
 
-try{
+  try{
 
-if(navigator.share){
+   if(navigator.share){
 
-try{
+    try{
 
-const blob=
-await downloadBlob();
+     const blob =
+      await downloadBlob();
 
-const file=
-new File(
-[blob],
-filename(),
-{
-type:"image/png"
-}
-);
+     const file =
+      new File(
+       [blob],
+       filename(),
+       {
+        type:"image/png"
+       }
+      );
 
-if(
-!navigator.canShare||
-navigator.canShare({
-files:[file]
-})
-){
+     if(
+      !navigator.canShare ||
+      navigator.canShare({
+       files:[file]
+      })
+     ){
 
-await navigator.share({
+      await navigator.share({
 
-title:
-"QR Code Pix",
+       title:"QR Code Pix",
 
-text:
-"QR Code Pix para R$ "+
-moneyBR(currentValue),
+       text:
+        "QR Code Pix para R$ "+
+        moneyBR(currentValue),
 
-files:
-[file]
+       files:[file]
 
-});
+      });
 
-status(
-"QR Code compartilhado! 📤"
-);
+      status(
+       "QR Code compartilhado! 📤"
+      );
 
-return;
+      return;
 
-}
+     }
 
-}catch(error){}
+    }catch(e){}
 
 
-await navigator.share({
+    await navigator.share({
 
-title:
-"Pix Copia e Cola",
+     title:
+      "Pix Copia e Cola",
 
-text:
-currentPayload
+     text:
+      currentPayload
 
-});
+    });
 
-status(
-"Pix compartilhado! 📤"
-);
+    status(
+     "Pix compartilhado! 📤"
+    );
 
-}else{
+   }else{
 
-window.open(
-currentQr,
-"_blank"
-);
+    window.open(
+     currentQr,
+     "_blank"
+    );
 
-status(
-"Imagem aberta como alternativa."
-);
+    status(
+     "Imagem aberta como alternativa."
+    );
 
-}
+   }
 
-}catch(error){
+  }catch(e){
 
-if(
-error.name!=="AbortError"
-){
+   if(
+    e.name!=="AbortError"
+   ){
 
-status(
-"Não foi possível compartilhar."
-);
+    status(
+     "Não foi possível compartilhar."
+    );
 
-}
+   }
 
-}
+  }
 
-};
+ };
 
 
 /* =========================================
@@ -3231,260 +2821,30 @@ status(
 
 $("another").onclick=()=>{
 
-$("amount").value="";
+ $("amount").value="";
 
-$("result").style.display=
-"none";
+ $("result").style.display =
+  "none";
 
-currentPayload="";
-currentValue=0;
-currentQr="";
+ currentPayload="";
 
-showError("");
-status("");
+ currentValue=0;
 
-window.scrollTo({
-top:0,
-behavior:"smooth"
-});
+ currentQr="";
 
-setTimeout(
-()=>$("amount").focus(),
-250
-);
+ showError("");
 
-};
+ status("");
 
+ window.scrollTo({
+  top:0,
+  behavior:"smooth"
+ });
 
-/* =========================================
-   ABRIR GERENCIADOR
-========================================= */
-
-$("manageKeys").onclick=()=>{
-
-$("hud").classList.add(
-"open"
-);
-
-renderKeys();
-
-};
-
-
-/* =========================================
-   AVISO → ADICIONAR
-========================================= */
-
-$("warningAdd").onclick=()=>{
-
-$("hud").classList.add(
-"open"
-);
-
-renderKeys();
-
-editingId=null;
-
-$("keyName").value="";
-$("keyBank").value="Nubank";
-$("keyType").value="email";
-$("keyValue").value="";
-
-$("keyForm")
-.classList.add("open");
-
-setTimeout(
-()=>$("keyName").focus(),
-150
-);
-
-};
-
-
-/* =========================================
-   ADICIONAR CHAVE
-========================================= */
-
-$("openAddKey").onclick=()=>{
-
-editingId=null;
-
-$("keyName").value="";
-$("keyBank").value="Nubank";
-$("keyType").value="email";
-$("keyValue").value="";
-
-$("keyForm")
-.classList.add("open");
-
-setTimeout(
-()=>$("keyName").focus(),
-100
-);
-
-};
-
-
-/* =========================================
-   CANCELAR
-========================================= */
-
-$("cancelKey").onclick=()=>{
-
-editingId=null;
-
-$("keyForm")
-.classList.remove(
-"open"
-);
-
-};
-
-
-/* =========================================
-   SALVAR CHAVE
-========================================= */
-
-$("saveKey").onclick=()=>{
-
-const name=
-$("keyName").value.trim();
-
-const bank=
-$("keyBank").value;
-
-const type=
-$("keyType").value;
-
-const key=
-$("keyValue").value.trim();
-
-
-if(!name){
-
-alert(
-"Digite um nome para identificar essa chave."
-);
-
-return;
-
-}
-
-
-if(!key){
-
-alert(
-"Digite a chave Pix."
-);
-
-return;
-
-}
-
-
-/*
- Validação do formato.
-*/
-
-if(
-!validPixKey(
-key,
-type
-)
-){
-
-alert(
-"⚠️ A chave não parece válida para o tipo escolhido.\n\n"+
-"Confira a chave e tente novamente."
-);
-
-return;
-
-}
-
-
-const keys=
-getKeys();
-
-
-if(editingId){
-
-const index=
-keys.findIndex(
-item=>
-item.id===editingId
-);
-
-if(index>=0){
-
-keys[index]={
-...keys[index],
-name:name,
-bank:bank,
-type:type,
-key:key
-};
-
-}
-
-}else{
-
-const newKey={
-
-id:
-"key_"+
-Date.now()+
-"_"+
-
-Math.random()
-.toString(36)
-.substring(2,8),
-
-name:name,
-
-bank:bank,
-
-type:type,
-
-key:key
-
-};
-
-keys.push(
-newKey
-);
-
-localStorage.setItem(
-"pix_selected_key",
-newKey.id
-);
-
-}
-
-
-saveKeys(keys);
-
-
-editingId=null;
-
-
-$("keyForm")
-.classList.remove(
-"open"
-);
-
-
-$("result").style.display=
-"none";
-
-
-renderKeys();
-
-updatePixWarning();
-
-status(
-"Chave Pix salva com sucesso! 🔑"
-);
+ setTimeout(
+  ()=>$("amount").focus(),
+  250
+ );
 
 };
 
@@ -3493,43 +2853,38 @@ status(
    HUD
 ========================================= */
 
-const hud=
-$("hud");
+const hud =
+ $("hud");
 
 
-$("openHud").onclick=()=>{
+$("openHud").onclick =
+ ()=>{
 
-hud.classList.add(
-"open"
-);
+  hud.classList.add("open");
 
-renderKeys();
-
-};
+ };
 
 
-$("closeHud").onclick=()=>{
+$("closeHud").onclick =
+ ()=>{
 
-hud.classList.remove(
-"open"
-);
+  hud.classList.remove("open");
 
-};
+ };
 
 
-hud.onclick=event=>{
+hud.onclick =
+ event=>{
 
-if(
-event.target===hud
-){
+  if(event.target===hud){
 
-hud.classList.remove(
-"open"
-);
+   hud.classList.remove(
+    "open"
+   );
 
-}
+  }
 
-};
+ };
 
 
 /* =========================================
@@ -3538,194 +2893,191 @@ hud.classList.remove(
 
 function applyTheme(theme){
 
-document.body.classList.remove(
-"purple",
-"orange",
-"blue",
-"pink"
-);
+ document.body.classList.remove(
+  "purple",
+  "orange",
+  "blue",
+  "pink"
+ );
+
+ if(
+  theme==="purple" ||
+  theme==="orange" ||
+  theme==="blue" ||
+  theme==="pink"
+ ){
+
+  document.body.classList.add(
+   theme
+  );
+
+ }
 
 
-if(
-theme==="purple"||
-theme==="orange"||
-theme==="blue"||
-theme==="pink"
-){
+ if(theme==="dark"){
 
-document.body.classList.add(
-theme
-);
+  document.body.classList.add(
+   "dark"
+  );
 
-}
+ }else{
+
+  document.body.classList.remove(
+   "dark"
+  );
+
+ }
 
 
-if(theme==="dark"){
+ document
+  .querySelectorAll(".theme")
+  .forEach(button=>{
 
-document.body.classList.add(
-"dark"
-);
+   button.classList.toggle(
+    "active",
+    button.dataset.theme===theme
+   );
 
-}else{
+  });
 
-document.body.classList.remove(
-"dark"
-);
+
+ try{
+
+  localStorage.setItem(
+   "pix_theme",
+   theme
+  );
+
+ }catch(e){}
 
 }
 
 
 document
-.querySelectorAll(".theme")
-.forEach(button=>{
+ .querySelectorAll(".theme")
+ .forEach(button=>{
 
-button.classList.toggle(
-"active",
-button.dataset.theme===theme
-);
+  button.onclick=()=>{
 
-});
+   applyTheme(
+    button.dataset.theme
+   );
 
+  };
 
-try{
+ });
 
-localStorage.setItem(
-"pix_theme",
-theme
-);
-
-}catch(error){}
-
-}
-
-
-document
-.querySelectorAll(".theme")
-.forEach(button=>{
-
-button.onclick=()=>{
-
-applyTheme(
-button.dataset.theme
-);
-
-};
-
-});
-
-
-/* =========================================
-   MODO CLARO
-========================================= */
 
 $("lightMode").onclick=()=>{
 
-document.body.classList.remove(
-"dark"
-);
+ document.body.classList.remove(
+  "dark"
+ );
 
-try{
+ try{
 
-localStorage.setItem(
-"pix_mode",
-"light"
-);
+  localStorage.setItem(
+   "pix_mode",
+   "light"
+  );
 
-}catch(error){}
+ }catch(e){}
 
 };
 
-
-/* =========================================
-   MODO ESCURO
-========================================= */
 
 $("darkMode").onclick=()=>{
 
-document.body.classList.add(
-"dark"
-);
+ document.body.classList.add(
+  "dark"
+ );
 
-try{
+ try{
 
-localStorage.setItem(
-"pix_mode",
-"dark"
-);
+  localStorage.setItem(
+   "pix_mode",
+   "dark"
+  );
 
-}catch(error){}
+ }catch(e){}
 
 };
 
 
 /* =========================================
-   RESTAURAR APARÊNCIA
+   RESTAURAR
 ========================================= */
 
 try{
 
-const savedTheme=
-localStorage.getItem(
-"pix_theme"
-);
+ const savedTheme =
+  localStorage.getItem(
+   "pix_theme"
+  );
 
-const savedMode=
-localStorage.getItem(
-"pix_mode"
-);
+ const savedMode =
+  localStorage.getItem(
+   "pix_mode"
+  );
 
+ applyTheme(
+  savedTheme || "green"
+ );
 
-applyTheme(
-savedTheme||"green"
-);
+ if(savedMode==="dark"){
 
+  document.body.classList.add(
+   "dark"
+  );
 
-if(
-savedMode==="dark"
-){
+ }
 
-document.body.classList.add(
-"dark"
-);
+}catch(e){
 
-}
-
-}catch(error){
-
-applyTheme(
-"green"
-);
+ applyTheme("green");
 
 }
-
-
-/* =========================================
-   INICIALIZAÇÃO
-========================================= */
-
-renderKeys();
-
-updatePixWarning();
 
 
 /* =========================================
    ENTER
 ========================================= */
 
-$("amount")
-.addEventListener(
-"keydown",
-event=>{
+$("amount").addEventListener(
+ "keydown",
+ event=>{
 
-if(
-event.key==="Enter"
-){
+  if(event.key==="Enter"){
 
-$("generate").click();
+   $("generate").click();
+
+  }
+
+ });
+
+
+/* =========================================
+   INICIALIZAÇÃO
+========================================= */
+
+loadProfile();
+
+
+/*
+ Se não houver perfil,
+ abre automaticamente o cadastro.
+ */
+
+if(!profile){
+
+ setTimeout(
+  ()=>{
+   openSetup();
+  },
+  350
+ );
 
 }
-
-});
 
 </script>
 
