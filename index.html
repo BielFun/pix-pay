@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#00a859">
+<title>Pix Pay</title>
+
+<style>
+:root{
+ --accent:#00a859;
+ --accent2:#20d487;
+ --soft:#e9f9f1;
+ --bg:#f3f6f4;
+ --card:#fff;
+ --text:#17201c;
+ --muted:#748079;
+ --line:#dfe8e3;
+ --danger:#c62828;
+ --radius:26px;
+}
+
+*{box-sizing:border-box}
+
+html,body{
+ margin:0;
+ min-height:100%;
+ font-family:
+ "Inter",
+ "SF Pro Display",
+ "Segoe UI",
+ Roboto,
+ Arial,
+ sans-serif;
+ -webkit-font-smoothing:antialiased;
+}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ transition:.3s;
+}
+
+button,input,textarea{font:inherit}
+button{
+ cursor:pointer;
+ border:0;
+ -webkit-tap-highlight-color:transparent;
+}
+button:active{transform:scale(.98)}
+
+.app{
+ min-height:100vh;
+ padding:14px;
+ display:flex;
+ justify-content:center;
+}
+
+.container{
+ width:min(100%,520px);
+}
+
+/* =========================
+   TOPO
+========================= */
+
+.topbar{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:7px 2px 16px;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.logo{
+ width:45px;
+ height:45px;
+ border-radius:15px;
+ display:grid;
+ place-items:center;
+ background:linear-gradient(
+  135deg,
+  var(--accent),
+  var(--accent2)
+ );
+ color:white;
+ font-size:22px;
+ font-weight:900;
+ box-shadow:
+ 0 9px 24px rgba(0,168,89,.22);
+}
+
+.brand-title{
+ font-size:17px;
+ font-weight:950;
+}
+
+.brand-sub{
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+ font-weight:700;
+ margin-top:2px;
+}
+
+.customize{
+ display:flex;
+ align-items:center;
+ gap:6px;
+ padding:11px 13px;
+ border-radius:14px;
+ background:var(--card);
+ color:var(--text);
+ border:1px solid var(--line);
+ font-size:12px;
+ font-weight:900;
+ box-shadow:0 5px 18px rgba(0,0,0,.04);
+}
+
+/* =========================
+   CARTÃO PRINCIPAL
+========================= */
+
+.card{
+ background:var(--card);
+ border:1px solid rgba(0,0,0,.025);
+ border-radius:var(--radius);
+ padding:23px;
+ box-shadow:
+ 0 18px 55px rgba(19,40,29,.10);
+}
+
+.hero h1{
+ margin:0;
+ font-size:32px;
+ line-height:1.05;
+ letter-spacing:-1.2px;
+}
+
+.hero p{
+ margin:9px 0 25px;
+ color:var(--muted);
+ font-size:15px;
+ line-height:1.5;
+}
+
+/* =========================
+   VALOR
+========================= */
+
+.label{
+ display:flex;
+ justify-content:space-between;
+ margin-bottom:8px;
+ font-size:13px;
+ font-weight:900;
+}
+
+.quick{
+ display:flex;
+ gap:7px;
+ overflow:auto;
+ padding-bottom:4px;
+ margin-bottom:12px;
+ scrollbar-width:none;
+}
+
+.quick::-webkit-scrollbar{
+ display:none;
+}
+
+.quick button{
+ white-space:nowrap;
+ padding:9px 13px;
+ border-radius:11px;
+ background:var(--soft);
+ color:var(--accent);
+ font-size:12px;
+ font-weight:900;
+}
+
+.amount{
+ display:flex;
+ align-items:center;
+ min-height:68px;
+ border:2px solid var(--line);
+ border-radius:18px;
+ background:var(--card);
+ transition:.2s;
+}
+
+.amount:focus-within{
+ border-color:var(--accent);
+ box-shadow:
+ 0 0 0 4px rgba(0,168,89,.09);
+}
+
+.currency{
+ padding-left:17px;
+ color:var(--accent);
+ font-size:21px;
+ font-weight:950;
+}
+
+.amount input{
+ width:100%;
+ border:0;
+ outline:0;
+ background:transparent;
+ color:var(--text);
+ padding:14px 16px;
+ font-size:25px;
+ font-weight:900;
+}
+
+.amount input::placeholder{
+ color:#a7b0ab;
+}
+
+.error{
+ display:none;
+ color:var(--danger);
+ font-size:12px;
+ font-weight:800;
+ margin:8px 3px;
+}
+
+.generate{
+ width:100%;
+ min-height:58px;
+ margin-top:13px;
+ border-radius:17px;
+ background:
+ linear-gradient(
+ 135deg,
+ var(--accent),
+ var(--accent2)
+ );
+ color:white;
+ font-size:16px;
+ font-weight:950;
+ box-shadow:
+ 0 11px 25px rgba(0,168,89,.20);
+}
+
+/* =========================
+   RESULTADO
+========================= */
+
+.result{
+ display:none;
+ margin-top:24px;
+}
+
+.generated{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:12px 13px;
+ margin-bottom:13px;
+ border-radius:15px;
+ background:var(--soft);
+ color:var(--accent);
+ font-size:14px;
+ font-weight:950;
+}
+
+.check{
+ width:29px;
+ height:29px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ background:var(--accent);
+ color:white;
+}
+
+.qr-card{
+ padding:15px;
+ border:1px solid var(--line);
+ border-radius:21px;
+ background:white;
+ box-shadow:0 9px 28px rgba(0,0,0,.05);
+}
+
+#qr{
+ display:block;
+ width:100%;
+ max-width:390px;
+ aspect-ratio:1;
+ object-fit:contain;
+ margin:auto;
+}
+
+.receiver{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ margin-top:13px;
+ padding:14px;
+ border-radius:16px;
+ background:var(--soft);
+}
+
+.avatar{
+ width:43px;
+ height:43px;
+ border-radius:13px;
+ display:grid;
+ place-items:center;
+ background:var(--accent);
+ color:white;
+ font-weight:950;
+}
+
+.receiver small{
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+ font-weight:800;
+}
+
+.receiver b{
+ font-size:15px;
+}
+
+.copy-title{
+ margin:18px 0 8px;
+ font-size:13px;
+ font-weight:950;
+}
+
+textarea{
+ width:100%;
+ height:105px;
+ resize:none;
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:11px;
+ outline:0;
+ background:var(--bg);
+ color:var(--text);
+ font:
+ 11px/1.45
+ ui-monospace,
+ SFMono-Regular,
+ Consolas,
+ monospace;
+}
+
+.actions{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px;
+ margin-top:10px;
+}
+
+.action{
+ min-height:54px;
+ border-radius:15px;
+ background:var(--soft);
+ color:var(--accent);
+ font-size:13px;
+ font-weight:950;
+ padding:10px;
+}
+
+.action:hover{
+ filter:brightness(.97);
+}
+
+.status{
+ min-height:20px;
+ margin-top:10px;
+ text-align:center;
+ color:var(--accent);
+ font-size:12px;
+ font-weight:850;
+}
+
+.note{
+ margin:18px 4px 3px;
+ text-align:center;
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.5;
+}
+
+/* =====================================================
+   HUD DE PERSONALIZAÇÃO
+===================================================== */
+
+.hud{
+ position:fixed;
+ inset:0;
+ z-index:9999;
+ display:none;
+ align-items:flex-end;
+ justify-content:center;
+ padding:12px;
+ background:rgba(0,0,0,.62);
+ backdrop-filter:blur(10px);
+}
+
+.hud.open{
+ display:flex;
+}
+
+.panel{
+ width:min(100%,540px);
+ max-height:92vh;
+ overflow:auto;
+ background:var(--card);
+ color:var(--text);
+ border-radius:30px 30px 18px 18px;
+ padding:20px;
+ box-shadow:
+ 0 -20px 80px rgba(0,0,0,.35);
+ animation:panelUp .22s ease-out;
+}
+
+@keyframes panelUp{
+ from{
+  opacity:0;
+  transform:translateY(40px);
+ }
+ to{
+  opacity:1;
+  transform:translateY(0);
+ }
+}
+
+.panel-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:18px;
+}
+
+.panel-title{
+ font-size:21px;
+ font-weight:950;
+}
+
+.panel-sub{
+ color:var(--muted);
+ font-size:11px;
+ margin-top:3px;
+}
+
+.close{
+ width:42px;
+ height:42px;
+ border-radius:50%;
+ background:var(--soft);
+ color:var(--text);
+ font-size:22px;
+}
+
+.section{
+ margin-top:18px;
+}
+
+.section-title{
+ margin-bottom:9px;
+ color:var(--muted);
+ font-size:11px;
+ font-weight:950;
+ text-transform:uppercase;
+ letter-spacing:.7px;
+}
+
+.themes{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px;
+}
+
+.theme{
+ min-height:82px;
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:10px;
+ border:2px solid var(--line);
+ border-radius:17px;
+ background:var(--card);
+ color:var(--text);
+ text-align:left;
+}
+
+.theme.active{
+ border-color:var(--accent);
+ box-shadow:
+ 0 0 0 1px var(--accent);
+}
+
+.swatch{
+ width:45px;
+ height:45px;
+ flex:none;
+ border-radius:14px;
+}
+
+.green{
+ background:linear-gradient(135deg,#00a859,#28d78b);
+}
+
+.purple{
+ background:linear-gradient(135deg,#7200b8,#bd4cff);
+}
+
+.orange{
+ background:linear-gradient(135deg,#ef5b00,#ffab55);
+}
+
+.blue{
+ background:linear-gradient(135deg,#006dcc,#45baff);
+}
+
+.pink{
+ background:linear-gradient(135deg,#df1267,#ff70ad);
+}
+
+.black{
+ background:linear-gradient(135deg,#080b10,#5c687c);
+}
+
+.theme b{
+ display:block;
+ font-size:13px;
+}
+
+.theme small{
+ display:block;
+ color:var(--muted);
+ font-size:10px;
+ margin-top:3px;
+}
+
+.modes{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px;
+}
+
+.mode{
+ min-height:51px;
+ border-radius:15px;
+ background:var(--soft);
+ color:var(--accent);
+ font-size:13px;
+ font-weight:900;
+}
+
+/* =========================
+   TEMAS
+========================= */
+
+body.purple{
+ --accent:#820ad1;
+ --accent2:#b344f0;
+ --soft:#f2e7fa;
+ --bg:#f7f1fa;
+}
+
+body.orange{
+ --accent:#f26722;
+ --accent2:#ff9d4b;
+ --soft:#fff0e7;
+ --bg:#faf4ef;
+}
+
+body.blue{
+ --accent:#0878d1;
+ --accent2:#45baff;
+ --soft:#e8f4fc;
+ --bg:#eef6fb;
+}
+
+body.pink{
+ --accent:#e91e70;
+ --accent2:#ff6aa9;
+ --soft:#fdeaf2;
+ --bg:#fbf1f5;
+}
+
+body.dark{
+ --bg:#0c1016;
+ --card:#171c23;
+ --text:#f5f7fa;
+ --muted:#a7b0bc;
+ --line:#303744;
+ --soft:#242b35;
+}
+
+body.dark.purple{
+ --soft:#30233a;
+ --bg:#0f0b12;
+}
+
+body.dark.orange{
+ --soft:#39291f;
+ --bg:#120f0d;
+}
+
+body.dark.blue{
+ --soft:#202f3d;
+ --bg:#0b1015;
+}
+
+body.dark.pink{
+ --soft:#38232d;
+ --bg:#120c10;
+}
+
+body.dark .qr-card{
+ background:white;
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media(max-width:390px){
+
+ .app{
+  padding:10px;
+ }
+
+ .card{
+  padding:18px;
+  border-radius:22px;
+ }
+
+ .hero h1{
+  font-size:29px;
+ }
+
+ .themes{
+  grid-template-columns:1fr;
+ }
+
+ .actions{
+  grid-template-columns:1fr;
+ }
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+<div class="container">
+
+<header class="topbar">
+
+<div class="brand">
+
+<div class="logo">₱</div>
+
+<div>
+<div class="brand-title">Pix Pay</div>
+<span class="brand-sub">
+Gerador de pagamento Pix
+</span>
+</div>
+
+</div>
+
+<button
+class="customize"
+id="openHud"
+type="button">
+🎨 Personalizar
+</button>
+
+</header>
+
+<main class="card">
+
+<div class="hero">
+
+<h1>💚 Pague via Pix</h1>
+
+<p>
+Escolha qualquer valor e gere um QR Code Pix
+real para pagamento.
+</p>
+
+</div>
+
+<div class="label">
+<span>Valor do pagamento</span>
+<span>BRL</span>
+</div>
+
+<div class="quick">
+
+<button data-value="5">R$ 5</button>
+<button data-value="10">R$ 10</button>
+<button data-value="20">R$ 20</button>
+<button data-value="50">R$ 50</button>
+<button data-value="100">R$ 100</button>
+
+</div>
+
+<div class="amount">
+
+<span class="currency">R$</span>
+
+<input
+id="amount"
+inputmode="decimal"
+autocomplete="off"
+placeholder="0,00">
+
+</div>
+
+<div
+class="error"
+id="error">
+</div>
+
+<button
+class="generate"
+id="generate"
+type="button">
+🟢 Gerar QR Code Pix
+</button>
+
+<section
+class="result"
+id="result">
+
+<div class="generated">
+
+<span class="check">✓</span>
+
+<span id="amountText"></span>
+
+</div>
+
+<div class="qr-card">
+
+<img
+id="qr"
+alt="QR Code Pix">
+
+</div>
+
+<div class="receiver">
+
+<div class="avatar">
+GP
+</div>
+
+<div>
+
+<small>Recebedor</small>
+
+<b>
+Gabriel Patryck
+</b>
+
+</div>
+
+</div>
+
+<div class="copy-title">
+Pix Copia e Cola
+</div>
+
+<textarea
+id="payload"
+readonly></textarea>
+
+<div class="actions">
+
+<button
+class="action"
+id="copy">
+📋 Copiar Pix
+</button>
+
+<button
+class="action"
+id="save">
+🖼️ Salvar PNG
+</button>
+
+<button
+class="action"
+id="share">
+📤 Compartilhar
+</button>
+
+<button
+class="action"
+id="another">
+🔄 Novo valor
+</button>
+
+</div>
+
+<div
+class="status"
+id="status">
+</div>
+
+</section>
+
+<div class="note">
+
+O Pix é montado localmente com CRC16.
+O serviço externo serve somente para gerar a
+imagem do QR Code e não processa pagamentos.
+
+</div>
+
+</main>
+
+</div>
+</div>
+
+
+<!-- ==================================================
+     HUD
+================================================== -->
+
+<div
+class="hud"
+id="hud">
+
+<div class="panel">
+
+<div class="panel-head">
+
+<div>
+
+<div class="panel-title">
+🎨 Personalizar interface
+</div>
+
+<div class="panel-sub">
+Escolha completamente o estilo do Pix Pay
+</div>
+
+</div>
+
+<button
+class="close"
+id="closeHud">
+×
+</button>
+
+</div>
+
+
+<div class="section">
+
+<div class="section-title">
+Temas
+</div>
+
+<div class="themes">
+
+
+<button
+class="theme active"
+data-theme="green">
+
+<span class="swatch green"></span>
+
+<span>
+<b>💚 Pix Verde</b>
+<small>Verde moderno</small>
+</span>
+
+</button>
+
+
+<button
+class="theme"
+data-theme="purple">
+
+<span class="swatch purple"></span>
+
+<span>
+<b>🟣 Roxo Digital</b>
+<small>Estilo banco digital</small>
+</span>
+
+</button>
+
+
+<button
+class="theme"
+data-theme="orange">
+
+<span class="swatch orange"></span>
+
+<span>
+<b>🟠 Laranja</b>
+<small>Vibrante e moderno</small>
+</span>
+
+</button>
+
+
+<button
+class="theme"
+data-theme="blue">
+
+<span class="swatch blue"></span>
+
+<span>
+<b>🔵 Ocean</b>
+<small>Azul tecnológico</small>
+</span>
+
+</button>
+
+
+<button
+class="theme"
+data-theme="pink">
+
+<span class="swatch pink"></span>
+
+<span>
+<b>💗 Pink</b>
+<small>Moderno e diferente</small>
+</span>
+
+</button>
+
+
+<button
+class="theme"
+data-theme="dark">
+
+<span class="swatch black"></span>
+
+<span>
+<b>🌑 Midnight</b>
+<small>Escuro premium</small>
+</span>
+
+</button>
+
+
+</div>
+</div>
+
+
+<div class="section">
+
+<div class="section-title">
+Modo de tela
+</div>
+
+<div class="modes">
+
+<button
+class="mode"
+id="lightMode">
+☀️ Modo claro
+</button>
+
+<button
+class="mode"
+id="darkMode">
+🌙 Modo escuro
+</button>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+
+<script>
+
+"use strict";
+
+
+/* =========================================
+   DADOS DO PIX
+========================================= */
+
+const PIX_KEY =
+"gabrielpferreiramoraes@gmail.com";
+
+const RECEIVER =
+"GABRIEL PATRYCK";
+
+const CITY =
+"ANANINDEUA";
+
+
+let currentPayload="";
+let currentValue=0;
+let currentQr="";
+
+
+const $ =
+id => document.getElementById(id);
+
+
+/* =========================================
+   BR CODE
+========================================= */
+
+function tlv(id,value){
+
+return (
+id +
+String(value.length)
+.padStart(2,"0") +
+value
+);
+
+}
+
+
+/* =========================================
+   CRC16
+========================================= */
+
+function crc16(text){
+
+let crc=0xFFFF;
+
+for(
+let i=0;
+i<text.length;
+i++
+){
+
+crc ^=
+text.charCodeAt(i)<<8;
+
+for(
+let j=0;
+j<8;
+j++
+){
+
+if(
+crc&0x8000
+){
+
+crc=
+(
+(crc<<1)^0x1021
+)&0xFFFF;
+
+}else{
+
+crc=
+(crc<<1)&0xFFFF;
+
+}
+
+}
+
+}
+
+return crc
+.toString(16)
+.toUpperCase()
+.padStart(4,"0");
+
+}
+
+
+/* =========================================
+   VALOR
+========================================= */
+
+function parseMoney(input){
+
+let s=
+String(input)
+.trim()
+.replace(/\s/g,"")
+.replace(/^R\$/i,"");
+
+if(!s)return NaN;
+
+if(
+s.includes(",") &&
+s.includes(".")
+){
+
+if(
+s.lastIndexOf(",") >
+s.lastIndexOf(".")
+){
+
+s=
+s.replace(/\./g,"")
+.replace(",", ".");
+
+}else{
+
+s=
+s.replace(/,/g,"");
+
+}
+
+}else if(
+s.includes(",")
+){
+
+s=
+s.replace(",", ".");
+
+}
+
+if(
+! /^\d+(\.\d{1,2})?$/.test(s)
+){
+
+return NaN;
+
+}
+
+return Number(s);
+
+}
+
+
+function moneyBR(value){
+
+return value.toLocaleString(
+"pt-BR",
+{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+}
+);
+
+}
+
+
+/* =========================================
+   PIX
+========================================= */
+
+function buildPix(value){
+
+const merchantAccount=
+
+tlv(
+"00",
+"BR.GOV.BCB.PIX"
+)
+
++
+
+tlv(
+"01",
+PIX_KEY
+);
+
+
+const additional=
+tlv(
+"05",
+"***"
+);
+
+
+const payload=
+
+tlv("00","01") +
+
+tlv("01","12") +
+
+tlv(
+"26",
+merchantAccount
+) +
+
+tlv(
+"52",
+"0000"
+) +
+
+tlv(
+"53",
+"986"
+) +
+
+tlv(
+"54",
+value.toFixed(2)
+) +
+
+tlv(
+"58",
+"BR"
+) +
+
+tlv(
+"59",
+RECEIVER
+) +
+
+tlv(
+"60",
+CITY
+) +
+
+tlv(
+"62",
+additional
+);
+
+
+const crcInput=
+payload+"6304";
+
+
+return (
+crcInput+
+crc16(crcInput)
+);
+
+}
+
+
+/* =========================================
+   QR EXTERNO
+========================================= */
+
+function makeQrUrl(payload){
+
+return (
+
+"https://api.qrserver.com/v1/create-qr-code/"+
+"?size=1000x1000"+
+"&margin=30"+
+"&format=png"+
+"&data="+
+encodeURIComponent(payload)
+
+);
+
+}
+
+
+/* =========================================
+   ERRO / STATUS
+========================================= */
+
+function showError(text){
+
+const e=$("error");
+
+e.textContent=text||"";
+
+e.style.display=
+text
+?"block"
+:"none";
+
+}
+
+
+function status(text){
+
+$("status").textContent=
+text||"";
+
+}
+
+
+/* =========================================
+   GERAR
+========================================= */
+
+$("generate").onclick=()=>{
+
+const value=
+parseMoney(
+$("amount").value
+);
+
+
+if(
+!Number.isFinite(value)||
+value<=0
+){
+
+showError(
+"Digite um valor válido maior que zero. Ex.: 10,50"
+);
+
+return;
+
+}
+
+
+showError("");
+
+currentValue=value;
+
+currentPayload=
+buildPix(value);
+
+currentQr=
+makeQrUrl(
+currentPayload
+);
+
+
+$("amountText").textContent=
+"QR Code gerado para R$ "+
+moneyBR(value);
+
+
+$("payload").value=
+currentPayload;
+
+
+$("qr").src=
+currentQr;
+
+
+$("result").style.display=
+"block";
+
+
+$("result").scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+
+};
+
+
+/* =========================================
+   VALORES RÁPIDOS
+========================================= */
+
+document
+.querySelectorAll(".quick button")
+.forEach(button=>{
+
+button.onclick=()=>{
+
+$("amount").value=
+button.dataset.value+
+",00";
+
+};
+
+});
+
+
+/* =========================================
+   COPIAR
+========================================= */
+
+$("copy").onclick=
+async()=>{
+
+if(!currentPayload)return;
+
+try{
+
+if(
+navigator.clipboard
+){
+
+await navigator.clipboard
+.writeText(
+currentPayload
+);
+
+}else{
+
+$("payload").select();
+
+document.execCommand("copy");
+
+}
+
+status(
+"Pix Copia e Cola copiado! 📋"
+);
+
+}catch(e){
+
+status(
+"Não foi possível copiar automaticamente."
+);
+
+}
+
+};
+
+
+/* =========================================
+   SALVAR
+========================================= */
+
+function filename(){
+
+return (
+"pix-qr-"+
+currentValue
+.toFixed(2)
+.replace(".","-")+
+".png"
+);
+
+}
+
+
+async function downloadBlob(){
+
+const response=
+await fetch(
+currentQr,
+{
+cache:"no-store"
+}
+);
+
+if(!response.ok)
+throw new Error();
+
+return response.blob();
+
+}
+
+
+$("save").onclick=
+async()=>{
+
+if(!currentPayload)return;
+
+status(
+"Preparando PNG 1000 × 1000..."
+);
+
+try{
+
+const blob=
+await downloadBlob();
+
+const url=
+URL.createObjectURL(blob);
+
+const link=
+document.createElement("a");
+
+link.href=url;
+
+link.download=
+filename();
+
+document.body.appendChild(link);
+
+link.click();
+
+link.remove();
+
+setTimeout(
+()=>{
+URL.revokeObjectURL(url)
+},
+4000
+);
+
+status(
+"PNG 1000 × 1000 pronto! 🖼️"
+);
+
+}catch(e){
+
+const opened=
+window.open(
+currentQr,
+"_blank"
+);
+
+if(opened){
+
+status(
+"A imagem abriu. Use “Baixar imagem”."
+);
+
+}else{
+
+status(
+"Abra o QR Code e use “Baixar imagem”."
+);
+
+}
+
+}
+
+};
+
+
+/* =========================================
+   COMPARTILHAR
+========================================= */
+
+$("share").onclick=
+async()=>{
+
+if(!currentPayload)return;
+
+try{
+
+if(
+navigator.share
+){
+
+try{
+
+const blob=
+await downloadBlob();
+
+const file=
+new File(
+[blob],
+filename(),
+{
+type:"image/png"
+}
+);
+
+if(
+!navigator.canShare ||
+navigator.canShare({
+files:[file]
+})
+){
+
+await navigator.share({
+
+title:
+"QR Code Pix",
+
+text:
+"QR Code Pix para R$ "+
+moneyBR(currentValue),
+
+files:[file]
+
+});
+
+status(
+"QR Code compartilhado! 📤"
+);
+
+return;
+
+}
+
+}catch(e){}
+
+
+await navigator.share({
+
+title:
+"Pix Copia e Cola",
+
+text:
+currentPayload
+
+});
+
+status(
+"Pix compartilhado! 📤"
+);
+
+}else{
+
+window.open(
+currentQr,
+"_blank"
+);
+
+status(
+"Imagem aberta como alternativa."
+);
+
+}
+
+}catch(e){
+
+if(
+e.name!=="AbortError"
+){
+
+status(
+"Não foi possível compartilhar."
+);
+
+}
+
+}
+
+};
+
+
+/* =========================================
+   NOVO VALOR
+========================================= */
+
+$("another").onclick=()=>{
+
+$("amount").value="";
+
+$("result").style.display=
+"none";
+
+currentPayload="";
+
+currentValue=0;
+
+currentQr="";
+
+showError("");
+
+status("");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+setTimeout(
+()=>$("amount").focus(),
+250
+);
+
+};
+
+
+/* =========================================
+   HUD
+========================================= */
+
+const hud=
+$("hud");
+
+
+$("openHud").onclick=
+()=>{
+
+hud.classList.add("open");
+
+};
+
+
+$("closeHud").onclick=
+()=>{
+
+hud.classList.remove("open");
+
+};
+
+
+hud.onclick=
+event=>{
+
+if(
+event.target===hud
+){
+
+hud.classList.remove("open");
+
+}
+
+};
+
+
+/* =========================================
+   TEMAS
+========================================= */
+
+function applyTheme(theme){
+
+document.body.classList.remove(
+"purple",
+"orange",
+"blue",
+"pink"
+);
+
+
+if(
+theme==="purple"||
+theme==="orange"||
+theme==="blue"||
+theme==="pink"
+){
+
+document.body.classList.add(theme);
+
+}
+
+
+if(theme==="dark"){
+
+document.body.classList.add("dark");
+
+}else{
+
+document.body.classList.remove("dark");
+
+}
+
+
+document
+.querySelectorAll(".theme")
+.forEach(button=>{
+
+button.classList.toggle(
+"active",
+button.dataset.theme===theme
+);
+
+});
+
+
+try{
+
+localStorage.setItem(
+"pix_theme",
+theme
+);
+
+}catch(e){}
+
+}
+
+
+document
+.querySelectorAll(".theme")
+.forEach(button=>{
+
+button.onclick=()=>{
+
+applyTheme(
+button.dataset.theme
+);
+
+};
+
+});
+
+
+$("lightMode").onclick=()=>{
+
+document.body.classList.remove(
+"dark"
+);
+
+try{
+
+localStorage.setItem(
+"pix_mode",
+"light"
+);
+
+}catch(e){}
+
+};
+
+
+$("darkMode").onclick=()=>{
+
+document.body.classList.add(
+"dark"
+);
+
+try{
+
+localStorage.setItem(
+"pix_mode",
+"dark"
+);
+
+}catch(e){}
+
+};
+
+
+/* =========================================
+   RESTAURAR APARÊNCIA
+========================================= */
+
+try{
+
+const savedTheme=
+localStorage.getItem(
+"pix_theme"
+);
+
+const savedMode=
+localStorage.getItem(
+"pix_mode"
+);
+
+applyTheme(
+savedTheme||"green"
+);
+
+if(
+savedMode==="dark"
+){
+
+document.body.classList.add(
+"dark"
+);
+
+}
+
+}catch(e){
+
+applyTheme("green");
+
+}
+
+
+/* ENTER = GERAR */
+
+$("amount").addEventListener(
+"keydown",
+event=>{
+
+if(
+event.key==="Enter"
+){
+
+$("generate").click();
+
+}
+
+});
+
+</script>
+
+</body>
+</html>
